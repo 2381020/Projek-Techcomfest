@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Bebek Pet Control</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            width: 320px;
+            background: #0f172a;
+            color: #f8fafc;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            padding: 14px;
+            font-size: 12px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #1e293b;
+            margin-bottom: 10px;
+        }
+        .title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .title {
+            font-size: 15px;
+            font-weight: 800;
+        }
+        .role-pill {
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+        }
+        .role-pill.admin {
+            background: #f59e0b;
+            color: #111827;
+        }
+        .role-pill.user {
+            background: #0284c7;
+            color: #e0f2fe;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .toggle-btn {
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: none;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            background: #16a34a;
+            color: #fff;
+        }
+        .toggle-btn.off {
+            background: #475569;
+            color: #cbd5e1;
+        }
+        .logout-btn {
+            padding: 5px 8px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #cbd5e1;
+            font-size: 10.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .logout-btn:hover {
+            background: #7f1d1d;
+            border-color: #b91c1c;
+            color: #fecaca;
+        }
+
+        /* LOGIN GATE JIKA BELUM LOGIN */
+        .login-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 14px;
+        }
+        .login-card h3 {
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: #f8fafc;
+        }
+        .login-card p {
+            font-size: 11px;
+            color: #94a3b8;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+        .admin-detect-tag {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            color: #fde68a;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+
+        /* ROLE BANNER */
+        .role-banner {
+            border-radius: 9px;
+            padding: 7px 10px;
+            margin-bottom: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .role-banner.is-admin {
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: #fde68a;
+        }
+        .role-banner.is-user {
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #6ee7b7;
+        }
+
+        .status-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 9px 11px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .status-main {
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+        .status-sub {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+        .badge {
+            background: #312e81;
+            color: #c7d2fe;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 11px;
+        }
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .btn {
+            background: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 8px 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.12s;
+        }
+        .btn:hover {
+            background: #334155;
+        }
+        .btn-green {
+            border-color: #15803d;
+            background: #14532d;
+            color: #bbf7d0;
+        }
+        .btn-green:hover {
+            background: #166534;
+        }
+        .btn-red {
+            border-color: #b91c1c;
+            background: #7f1d1d;
+            color: #fecaca;
+        }
+        .btn-red:hover {
+            background: #991b1b;
+        }
+        .btn-amber {
+            border-color: #b45309;
+            background: #78350f;
+            color: #fde68a;
+        }
+        .btn-amber:hover {
+            background: #92400e;
+        }
+        .phase-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 6px 8px;
+            margin-bottom: 10px;
+        }
+        .phase-bar button {
+            background: #334155;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .phase-bar button:hover {
+            background: #475569;
+        }
+        .form-group {
+            margin-bottom: 8px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            color: #94a3b8;
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 6px;
+        }
+        input, select {
+            width: 100%;
+            background: #1e293b;
+            border: 1px solid #475569;
+            color: #f8fafc;
+            border-radius: 7px;
+            padding: 6px 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .save-btn {
+            width: 100%;
+            background: #4f46e5;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        .save-btn:hover {
+            background: #4338ca;
+        }
+        .hint {
+            margin-top: 8px;
+            font-size: 10.5px;
+            color: #94a3b8;
+            text-align: center;
+            line-height: 1.35;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title-wrap">
+            <div class="title">🦆 Bebek Pet</div>
+            <span id="roleBadge" class="role-pill user hidden">USER</span>
+        </div>
+        <div class="header-actions" id="headerActions">
+            <button type="button" id="toggleEnableBtn" class="toggle-btn">AKTIF</button>
+            <button type="button" id="logoutBtn" class="logout-btn" title="Ganti Akun">Keluar</button>
+        </div>
+    </div>
+
+    <!-- 1. TAMPILAN LOGIN JIKA BELUM ADA SESI -->
+    <section id="loginGateSection" class="login-card hidden">
+        <h3>Masuk ke Bebek Pet</h3>
+        <p>Masukkan email akunmu. Email Admin otomatis membuka Panel Admin; akun biasa langsung berjalan sebagai User.</p>
+        <form id="popupLoginForm">
+            <div class="form-group">
+                <label for="popupLoginInput">Email atau Username</label>
+                <input type="text" id="popupLoginInput" placeholder="nama@email.com" required>
+                <span id="popupAdminHint" class="admin-detect-tag hidden">🛡️ Email Admin Terdeteksi</span>
+            </div>
+            <button type="submit" class="save-btn">Masuk &amp; Jalankan &rarr;</button>
+        </form>
+    </section>
+
+    <!-- 2. TAMPILAN UTAMA SETELAH LOGIN -->
+    <main id="appMainSection" class="hidden">
+        <!-- Banner Role -->
+        <div id="adminBanner" class="role-banner is-admin hidden">
+            <span>🛡️ Panel Kendali Admin</span>
+            <span id="adminEmailText" style="font-size:10px;opacity:0.9;">Admin</span>
+        </div>
+
+        <div id="userBanner" class="role-banner is-user hidden">
+            <span>👤 Berjalan sebagai User</span>
+            <span id="userNameText" style="font-size:10px;opacity:0.9;">Aktif</span>
+        </div>
+
+        <!-- Status Bebek (Tampil untuk Admin & User) -->
+        <div class="status-card">
+            <div>
+                <div class="status-main" id="statusDuckName">Kwek (1 Bebek)</div>
+                <div class="status-sub" id="statusMood">Mood: Biasa (0)</div>
+            </div>
+            <div class="badge" id="statusPhase">Phase 1</div>
+        </div>
+
+        <!-- KHUSUS ADMIN: AKSI CEPAT & KONTROL PHASE -->
+        <section id="adminControlsSection" class="hidden">
+            <div class="section-label">Aksi Cepat Admin</div>
+            <div class="grid-2">
+                <button type="button" class="btn btn-green" data-cmd="drop_seed">🌱 Drop Seed</button>
+                <button type="button" class="btn btn-red" data-cmd="fight">⚔️ Berantam</button>
+                <button type="button" class="btn" data-cmd="pull" data-kind="math">🧠 Kuis (A/B)</button>
+                <button type="button" class="btn" data-cmd="pull" data-kind="note">📝 Lelucon</button>
+                <button type="button" class="btn" data-cmd="pull" data-kind="photo">🖼️ Foto Bebek</button>
+                <button type="button" class="btn" data-cmd="pull" data-kind="survey">🎯 Pengingat</button>
+            </div>
+
+            <div class="section-label">Kontrol Level Fase (Admin)</div>
+            <div class="phase-bar">
+                <button type="button" id="prevPhaseBtn">◀</button>
+                <span id="phaseLabel" style="font-weight:800;">Phase 1 — Companion</span>
+                <button type="button" id="nextPhaseBtn">▶</button>
+            </div>
+
+            <div class="grid-2">
+                <button type="button" class="btn" data-cmd="calm">🍃 Reset Phase 1</button>
+                <button type="button" class="btn btn-amber" data-cmd="sleep">🌙 Mode Tidur</button>
+            </div>
+        </section>
+
+        <!-- KHUSUS USER: INTERAKSI HARIAN SEDERHANA -->
+        <section id="userControlsSection" class="hidden">
+            <div class="section-label">Interaksi Bebek</div>
+            <div class="grid-2">
+                <button type="button" class="btn btn-green" data-cmd="drop_seed">🌱 Beri Makan Seed</button>
+                <button type="button" class="btn btn-amber" data-cmd="sleep">🌙 Mode Istirahat</button>
+            </div>
+        </section>
+
+        <!-- PENGATURAN BEBEK (ADMIN & USER) -->
+        <div class="section-label">Pengaturan Bebek</div>
+        <div class="form-group form-row">
+            <div>
+                <label for="petNameInput">Nama Bebek</label>
+                <input type="text" id="petNameInput" maxlength="14" value="Kwek">
+            </div>
+            <div>
+                <label for="ageInput">Usia</label>
+                <input type="number" id="ageInput" min="6" max="99" value="15">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="goalSelect">Tujuan Fokus</label>
+            <select id="goalSelect">
+                <option value="Focus on Work / Tasks">Focus on Work / Tasks</option>
+                <option value="Studying / Exams">Studying / Exams</option>
+                <option value="Protect Eye Health">Protect Eye Health</option>
+                <option value="Sleep Earlier">Sleep Earlier</option>
+            </select>
+        </div>
+
+        <button type="button" id="saveSettingsBtn" class="save-btn">💾 Simpan & Terapkan</button>
+        <div class="hint" id="hintText">Bebek aktif menemani tab browsermu.</div>
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+</html>

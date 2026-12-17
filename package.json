@@ -1,0 +1,21 @@
+{
+  "name": "projek-techcomfest-pet",
+  "version": "1.0.0",
+  "description": "Anti-Doomscrolling Desktop Pet Hub (JavaScript)",
+  "main": "main.js",
+  "scripts": {
+    "start": "node server.js",
+    "web": "node server.js",
+    "server": "node server.js",
+    "desktop": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Desktop Dog Swarm",
+  "version": "1.1.0",
+  "description": "5 tipe anjing interaktif di halaman web dengan tulang permanen, 2 bola mini (HIT/MISS ke kursor), kuis multi-mapel, dan notepad. Aktif hanya saat sesi fokus dimulai dari web PawFocus.",
+  "permissions": ["storage", "tabs"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Desktop Dog Control"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["img/*", "foto/*", "images/*", "assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Desktop Monkey Swarm",
+  "version": "1.0.0",
+  "description": "Monyet desktop interaktif 360° dengan sistem mood, pisang, kuis matematika, dan bajak kursor.",
+  "permissions": ["storage", "activeTab", "tabs", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Desktop Monkey Control"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["img/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Pendamping - Anti-Doomscrolling Pet</title>
+    <link rel="stylesheet" href="Base.css">
+    <link rel="stylesheet" href="Hal1.css" onerror="this.onerror=null;this.href='Hal1_2.css';">
+    <link rel="stylesheet" href="PawLoader.css">
+    <style>
+        body.page-survey {
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px 16px;
+            background-color: #0d111a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #f8fafc;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background Gambar Gelap Senada Hal0 */
+        .survey-bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .survey-bg-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.04);
+            filter: brightness(0.68) saturate(1.06);
+            transition: opacity 0.9s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .survey-bg-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .survey-bg-vignette {
+            position: absolute;
+            inset: 0;
+            box-shadow: inset 0 0 120px rgba(9, 12, 20, 0.82);
+            background:
+                radial-gradient(circle at 50% 45%, rgba(13, 17, 26, 0.24) 0%, rgba(9, 12, 20, 0.82) 85%),
+                linear-gradient(180deg, rgba(9, 12, 20, 0.42) 0%, rgba(9, 12, 20, 0.88) 100%);
+        }
+
+        /* Logo Transparan untuk Kedua Loading Screen */
+        .loader-brand-logo-wrap {
+            width: 145px;
+            height: 132px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: loaderBrandFloat 1.6s ease-in-out infinite alternate;
+        }
+
+        .loader-brand-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            filter:
+                drop-shadow(0 0 12px rgba(255, 255, 255, 0.58))
+                drop-shadow(0 10px 24px rgba(0, 0, 0, 0.68));
+            display: block;
+        }
+
+        @keyframes loaderBrandFloat {
+            0% { transform: translateY(0px) scale(0.98); }
+            100% { transform: translateY(-6px) scale(1.03); }
+        }
+
+        /* =========================================================
+           CUSTOM LOADING 1: MAJU KE HALAMAN 2 (CIRCULAR FOCUS RADAR)
+           ========================================================= */
+        .survey-loader-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at 50% 45%, #161f33 0%, #090d16 84%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s ease;
+        }
+
+        .survey-loader-overlay.is-active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .focus-radar-box {
+            position: relative;
+            width: 142px;
+            height: 142px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .focus-radar-pulse {
+            position: absolute;
+            inset: 9px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(52, 211, 153, 0.48);
+            animation: spinRadarRing 7s linear infinite;
+        }
+
+        .focus-radar-svg {
+            width: 142px;
+            height: 142px;
+            transform: rotate(-90deg);
+            overflow: visible;
+        }
+
+        .radar-track-bg {
+            fill: rgba(15, 23, 42, 0.72);
+            stroke: rgba(255, 255, 255, 0.14);
+            stroke-width: 8;
+        }
+
+        .radar-progress-ring {
+            fill: none;
+            stroke: url(#radarGrad);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 377;
+            stroke-dashoffset: 377;
+            filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.7));
+        }
+
+        .survey-loader-overlay.is-active .radar-progress-ring {
+            animation: fillRadarRing 1.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .focus-radar-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+
+        .radar-center-icon {
+            width: 28px;
+            height: 28px;
+            color: #fbbf24;
+            animation: floatRadarIcon 1.2s ease-in-out infinite alternate;
+        }
+
+        .radar-percent {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.4px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .radar-summary-pill {
+            padding: 6px 15px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(52, 211, 153, 0.42);
+            color: #6ee7b7;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-align: center;
+        }
+
+        .radar-status-text {
+            margin: 0;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #e2e8f0;
+            text-align: center;
+        }
+
+        @keyframes spinRadarRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fillRadarRing {
+            0% { stroke-dashoffset: 377; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        @keyframes floatRadarIcon {
+            0% { transform: translateY(0) scale(0.95); }
+            100% { transform: translateY(-3px) scale(1.06); }
+        }
+
+        /* =========================================================
+           CUSTOM LOADING 2: KEMBALI KE HALAMAN 0 (REWIND PORTAL & WAVE BAR)
+           ========================================================= */
+        .back-loader-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at 50% 45%, #161f33 0%, #090d16 84%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s ease;
+        }
+
+        .back-loader-overlay.is-active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .rewind-portal-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.38);
+        }
+
+        .rewind-chevrons {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            font-size: 16px;
+            font-weight: 900;
+            color: #fbbf24;
+        }
+
+        .rewind-chevrons span {
+            display: inline-block;
+            animation: rewindPulseLeft 0.9s ease-in-out infinite;
+        }
+
+        .rewind-chevrons span:nth-child(1) { animation-delay: 0.24s; }
+        .rewind-chevrons span:nth-child(2) { animation-delay: 0.12s; }
+        .rewind-chevrons span:nth-child(3) { animation-delay: 0s; }
+
+        .rewind-badge-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #fde68a;
+            letter-spacing: 0.3px;
+        }
+
+        .rewind-wave-track {
+            position: relative;
+            width: 240px;
+            max-width: 78vw;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+        }
+
+        .rewind-wave-fill {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(270deg, #f59e0b, #fbbf24, #10b981);
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
+        }
+
+        .back-loader-overlay.is-active .rewind-wave-fill {
+            animation: rewindBarFill 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .rewind-status-text {
+            margin: 0;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #e2e8f0;
+            text-align: center;
+        }
+
+        @keyframes rewindPulseLeft {
+            0%, 100% { opacity: 0.3; transform: translateX(3px); }
+            50% { opacity: 1; transform: translateX(-3px); }
+        }
+
+        @keyframes rewindBarFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* =========================================================
+           KARTU MODAL SURVEY GELAP (SENADA DENGAN HAL0)
+           ========================================================= */
+        .survey-modal {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            max-width: 580px;
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 255, 255, 0.26);
+            border-radius: 26px;
+            padding: 26px 28px 30px;
+            color: #f8fafc;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        body.page-survey.is-leaving .survey-modal {
+            opacity: 0;
+            transform: translateY(-12px) scale(0.985);
+        }
+
+        .survey-top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            font-size: 13px;
+            font-weight: 700;
+            color: #f8fafc;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.45);
+            transform: translateX(-2px);
+        }
+
+        .step-indicator-label {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #cbd5e1;
+        }
+
+        .progress-box {
+            background: rgba(9, 13, 22, 0.62);
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 22px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 9px;
+        }
+
+        .progress-header strong {
+            color: #fbbf24;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 11px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .progress-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #94a3b8;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .chip.done {
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+            border-color: rgba(52, 211, 153, 0.42);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 9px;
+        }
+
+        input.form-input,
+        select.form-select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(9, 13, 22, 0.72) !important;
+            color: #f8fafc !important;
+            caret-color: #fbbf24;
+            color-scheme: dark;
+            font-size: 14px;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input.form-input::placeholder {
+            color: #64748b;
+        }
+
+        input.form-input:focus,
+        select.form-select:focus {
+            border-color: #f59e0b;
+            background-color: rgba(13, 17, 26, 0.92) !important;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+        }
+
+        /* Mencegah background berubah putih saat browser/Chromium autofill */
+        input.form-input:-webkit-autofill,
+        input.form-input:-webkit-autofill:hover,
+        input.form-input:-webkit-autofill:focus,
+        input.form-input:-webkit-autofill:active {
+            -webkit-text-fill-color: #f8fafc !important;
+            -webkit-box-shadow: 0 0 0 1000px #0d1320 inset !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        .option-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+        }
+
+        .option-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 12px 10px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.18s ease;
+        }
+
+        .option-btn:hover {
+            border-color: rgba(251, 191, 36, 0.6);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        .option-btn.active {
+            background: #f59e0b;
+            color: #111827;
+            border-color: #fbbf24;
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+        }
+
+        .reminder-spec-box {
+            margin-top: 12px;
+            padding: 15px 16px;
+            border-radius: 14px;
+            background: rgba(9, 13, 22, 0.58);
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .reminder-spec-box[hidden] {
+            display: none;
+        }
+
+        .spec-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 800;
+            color: #f8fafc;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .spec-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.18);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .spec-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 5px;
+        }
+
+        .spec-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .reminder-off-note {
+            margin-top: 10px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(9, 13, 22, 0.54);
+            border: 1px dashed rgba(255, 255, 255, 0.22);
+            font-size: 12.5px;
+            color: #cbd5e1;
+            line-height: 1.48;
+        }
+
+        .reminder-off-note[hidden] {
+            display: none;
+        }
+
+        .btn-submit-survey {
+            width: 100%;
+            margin-top: 6px;
+            padding: 14px 20px;
+            border: 1.5px solid #f59e0b;
+            border-radius: 14px;
+            background: #f59e0b;
+            color: #111827;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-submit-survey:hover {
+            background: #fbbf24;
+            border-color: #fbbf24;
+            transform: translateY(-1.5px);
+        }
+
+        @media (max-width: 560px) {
+            .option-grid-3,
+            .spec-row-2 {
+                grid-template-columns: 1fr;
+            }
+            .survey-modal {
+                padding: 20px 18px 24px;
+                border-radius: 20px;
+            }
+            .loader-brand-logo-wrap {
+                width: 124px;
+                height: 112px;
+            }
+        }
+    </style>
+</head>
+<body class="page-survey">
+
+    <!-- BACKGROUND DINAMIS HEWAN (GELAP SENADA HAL0) -->
+    <div class="survey-bg-layer" aria-hidden="true">
+        <img src="img/banner.jpg" alt="" class="survey-bg-slide active" data-pet="monyet">
+        <img src="img/banner2.jpg" alt="" class="survey-bg-slide" data-pet="kucing">
+        <img src="img/banner3.jpg" alt="" class="survey-bg-slide" data-pet="anjing">
+        <img src="img/banner4.jpg" alt="" class="survey-bg-slide" data-pet="bebek">
+        <div class="survey-bg-vignette"></div>
+    </div>
+
+    <!-- PAW PROGRESS BAR LOADING (2 DETIK) -->
+    <div class="paw-loader-overlay" id="pawLoaderOverlay" aria-hidden="true">
+        <div class="loader-logo-wrap">
+            <img
+                src="img/logo.png"
+                alt="PetPause"
+                class="loader-logo-img"
+                onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='img/logo.jpg';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src='logo.png';}"
+            >
+        </div>
+
+        <div class="loader-paw-progress">
+            <span class="paw-node is-small">
+                <svg class="paw-icon" viewBox="0 0 64 64" fill="currentColor">
+                    <ellipse cx="14" cy="24" rx="5.5" ry="7.5" transform="rotate(-18 14 24)"/>
+                    <ellipse cx="26" cy="15" rx="5.5" ry="8" transform="rotate(-6 26 15)"/>
+                    <ellipse cx="38" cy="15" rx="5.5" ry="8" transform="rotate(6 38 15)"/>
+                    <ellipse cx="50" cy="24" rx="5.5" ry="7.5" transform="rotate(18 50 24)"/>
+                    <path d="M32 26c-8.5 0-16 6.8-16 14.5 0 5.3 4.2 8.5 9.2 8.5 2.7 0 4.5-1.1 6.8-1.1s4.1 1.1 6.8 1.1c5 0 9.2-3.2 9.2-8.5C48 32.8 40.5 26 32 26z"/>
+                </svg>
+            </span>
+            <span class="paw-node is-medium">
+                <svg class="paw-icon" viewBox="0 0 64 64" fill="currentColor">
+                    <ellipse cx="14" cy="24" rx="5.5" ry="7.5" transform="rotate(-18 14 24)"/>
+                    <ellipse cx="26" cy="15" rx="5.5" ry="8" transform="rotate(-6 26 15)"/>
+                    <ellipse cx="38" cy="15" rx="5.5" ry="8" transform="rotate(6 38 15)"/>
+                    <ellipse cx="50" cy="24" rx="5.5" ry="7.5" transform="rotate(18 50 24)"/>
+                    <path d="M32 26c-8.5 0-16 6.8-16 14.5 0 5.3 4.2 8.5 9.2 8.5 2.7 0 4.5-1.1 6.8-1.1s4.1 1.1 6.8 1.1c5 0 9.2-3.2 9.2-8.5C48 32.8 40.5 26 32 26z"/>
+                </svg>
+            </span>
+            <span class="paw-node is-large">
+                <svg class="paw-icon" viewBox="0 0 64 64" fill="currentColor">
+                    <ellipse cx="14" cy="24" rx="5.5" ry="7.5" transform="rotate(-18 14 24)"/>
+                    <ellipse cx="26" cy="15" rx="5.5" ry="8" transform="rotate(-6 26 15)"/>
+                    <ellipse cx="38" cy="15" rx="5.5" ry="8" transform="rotate(6 38 15)"/>
+                    <ellipse cx="50" cy="24" rx="5.5" ry="7.5" transform="rotate(18 50 24)"/>
+                    <path d="M32 26c-8.5 0-16 6.8-16 14.5 0 5.3 4.2 8.5 9.2 8.5 2.7 0 4.5-1.1 6.8-1.1s4.1 1.1 6.8 1.1c5 0 9.2-3.2 9.2-8.5C48 32.8 40.5 26 32 26z"/>
+                </svg>
+            </span>
+            <span class="paw-node is-medium">
+                <svg class="paw-icon" viewBox="0 0 64 64" fill="currentColor">
+                    <ellipse cx="14" cy="24" rx="5.5" ry="7.5" transform="rotate(-18 14 24)"/>
+                    <ellipse cx="26" cy="15" rx="5.5" ry="8" transform="rotate(-6 26 15)"/>
+                    <ellipse cx="38" cy="15" rx="5.5" ry="8" transform="rotate(6 38 15)"/>
+                    <ellipse cx="50" cy="24" rx="5.5" ry="7.5" transform="rotate(18 50 24)"/>
+                    <path d="M32 26c-8.5 0-16 6.8-16 14.5 0 5.3 4.2 8.5 9.2 8.5 2.7 0 4.5-1.1 6.8-1.1s4.1 1.1 6.8 1.1c5 0 9.2-3.2 9.2-8.5C48 32.8 40.5 26 32 26z"/>
+                </svg>
+            </span>
+            <span class="paw-node is-large">
+                <svg class="paw-icon" viewBox="0 0 64 64" fill="currentColor">
+                    <ellipse cx="14" cy="24" rx="5.5" ry="7.5" transform="rotate(-18 14 24)"/>
+                    <ellipse cx="26" cy="15" rx="5.5" ry="8" transform="rotate(-6 26 15)"/>
+                    <ellipse cx="38" cy="15" rx="5.5" ry="8" transform="rotate(6 38 15)"/>
+                    <ellipse cx="50" cy="24" rx="5.5" ry="7.5" transform="rotate(18 50 24)"/>
+                    <path d="M32 26c-8.5 0-16 6.8-16 14.5 0 5.3 4.2 8.5 9.2 8.5 2.7 0 4.5-1.1 6.8-1.1s4.1 1.1 6.8 1.1c5 0 9.2-3.2 9.2-8.5C48 32.8 40.5 26 32 26z"/>
+                </svg>
+            </span>
+        </div>
+
+        <p class="loader-text" id="loaderText">Menyiapkan ruang fokusmu...</p>
+    </div>
+
+    <main class="survey-modal">
+        <div class="survey-top-nav">
+            <a href="Halaman0.html" id="backToRegisterBtn" class="back-link">&larr; Kembali</a>
+            <span class="step-indicator-label">Langkah 1 dari 2</span>
+        </div>
+
+        <section class="progress-box" aria-label="Progres Survey">
+            <div class="progress-header">
+                <span>Progres Pengisian Survey</span>
+                <strong id="surveyProgressText">3/3 selesai (100%)</strong>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="surveyProgressFill"></div>
+            </div>
+            <div class="progress-chips">
+                <span class="chip done" id="chip1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 1. Nama Pet</span>
+                <span class="chip done" id="chip2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 2. Kategori Usia</span>
+                <span class="chip done" id="chip3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 3. Opsi Reminder</span>
+            </div>
+        </section>
+
+        <form id="surveyForm">
+            <!-- 1. Nama Panggilan Hewan -->
+            <div class="form-group">
+                <label class="form-label" for="petNameInput">1. Nama Panggilan untuk Hewanmu</label>
+                <input
+                    type="text"
+                    id="petNameInput"
+                    class="form-input"
+                    placeholder="Contoh: Brotha"
+                    value="Brotha"
+                    autocomplete="off"
+                    required
+                >
+            </div>
+
+            <!-- 2. Kategori Usia Pengguna -->
+            <div class="form-group">
+                <label class="form-label">2. Kategori Usia Pengguna</label>
+                <div class="option-grid-3" id="ageGroupOptions">
+                    <button type="button" class="option-btn" data-age="anak">Anak-anak (&lt; 12 thn)</button>
+                    <button type="button" class="option-btn active" data-age="remaja">Remaja (12 &ndash; 20 thn)</button>
+                    <button type="button" class="option-btn" data-age="dewasa">Dewasa (&gt; 20 thn)</button>
+                </div>
+            </div>
+
+            <!-- 3. Opsi Reminder -->
+            <div class="form-group">
+                <label class="form-label">3. Opsi Reminder (Pengingat Layar)</label>
+                <div class="option-grid-2" id="reminderToggleOptions">
+                    <button type="button" class="option-btn active" data-reminder="on"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Hidup (Aktif)</button>
+                    <button type="button" class="option-btn" data-reminder="off"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 3A6 6 0 0 1 18 8c0 4.5 1.4 7.1 2.4 8.2"/><path d="M6 8c0 7-3 9-3 9h13"/><path d="m2 2 20 20"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Mati (Nonaktif)</button>
+                </div>
+
+                <div class="reminder-spec-box" id="reminderSpecBox">
+                    <div class="spec-header">
+                        <span>Spesifikasi Reminder</span>
+                        <span class="spec-badge">Aktif</span>
+                    </div>
+
+                    <div class="spec-field">
+                        <label for="focusAppSelect">Target Aktivitas yang Diingatkan</label>
+                        <select id="focusAppSelect" class="form-select">
+                            <option value="Video Pendek (TikTok / Reels / Shorts)">Video Pendek (TikTok / Reels / Shorts)</option>
+                            <option value="Media Sosial (Instagram / X / Facebook)">Media Sosial (Instagram / X / Facebook)</option>
+                            <option value="Game & Hiburan">Game &amp; Hiburan</option>
+                            <option value="Semua Aktivitas Layar">Semua Aktivitas Layar</option>
+                        </select>
+                    </div>
+
+                    <div class="spec-row-2">
+                        <div class="spec-field">
+                            <label for="intervalSelect">Interval Waktu Pengingat</label>
+                            <select id="intervalSelect" class="form-select">
+                                <option value="30 Menit">Setiap 30 Menit</option>
+                                <option value="45 Menit">Setiap 45 Menit</option>
+                                <option value="1 Jam" selected>Setiap 1 Jam</option>
+                                <option value="2 Jam">Setiap 2 Jam</option>
+                            </select>
+                        </div>
+
+                        <div class="spec-field">
+                            <label for="reminderModeSelect">Jenis Pengingat</label>
+                            <select id="reminderModeSelect" class="form-select">
+                                <option value="seimbang" selected>Ramah &amp; Suara Pet</option>
+                                <option value="galak">Pop-up Tegas di Layar</option>
+                                <option value="santai">Gelembung Teks Saja</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reminder-off-note" id="reminderOffNote" hidden>
+                    Mode bebas dipilih: hewan pendamping tetap menemani di layar, namun pengingat otomatis dinonaktifkan sampai kamu menyalakannya sendiri.
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit-survey">
+                Simpan &amp; Lanjut Pilih Hewan <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </button>
+        </form>
+    </main>
+
+    <script>
+        const surveyLama = JSON.parse(localStorage.getItem('anti_doomscroll_survey') || localStorage.getItem('anti_doomscroll_profile') || '{}');
+
+        // =========================================
+        // BACKGROUND SLIDER HALUS DI BELAKANG MODAL
+        // =========================================
+        const bgSlides = Array.from(document.querySelectorAll('.survey-bg-slide'));
+        const petTersimpan = (surveyLama.pet || localStorage.getItem('selected_pet') || '').toLowerCase();
+        let indeksBgAktif = Math.max(0, bgSlides.findIndex((img) => img.dataset.pet === petTersimpan));
+
+        function tampilkanBg(idx) {
+            bgSlides.forEach((img, i) => img.classList.toggle('active', i === idx));
+        }
+        tampilkanBg(indeksBgAktif);
+
+        if (bgSlides.length > 1) {
+            setInterval(() => {
+                indeksBgAktif = (indeksBgAktif + 1) % bgSlides.length;
+                tampilkanBg(indeksBgAktif);
+            }, 6000);
+        }
+
+        // =========================================
+        // LOGIKA FORM SURVEY
+        // =========================================
+        let selectedAge = surveyLama.ageGroup || 'remaja';
+        let reminderAktif = surveyLama.reminderEnabled !== false;
+
+        const petNameInput = document.getElementById('petNameInput');
+        const specBox = document.getElementById('reminderSpecBox');
+        const offNote = document.getElementById('reminderOffNote');
+        const focusAppSelect = document.getElementById('focusAppSelect');
+        const intervalSelect = document.getElementById('intervalSelect');
+        const reminderModeSelect = document.getElementById('reminderModeSelect');
+
+        if (surveyLama.petName) petNameInput.value = surveyLama.petName;
+        if (surveyLama.focusApp && surveyLama.focusApp !== 'Mode Bebas') focusAppSelect.value = surveyLama.focusApp;
+        if (surveyLama.dailyLimit) intervalSelect.value = surveyLama.dailyLimit;
+        if (surveyLama.strictness && surveyLama.strictness !== 'nonaktif') reminderModeSelect.value = surveyLama.strictness;
+
+        function updateProgresSurvey() {
+            const namaTerisi = petNameInput.value.trim().length > 0;
+            const selesai = (namaTerisi ? 1 : 0) + 2;
+            const persen = Math.round((selesai / 3) * 100);
+
+            document.getElementById('surveyProgressText').textContent = `${selesai}/3 selesai (${persen}%)`;
+            document.getElementById('surveyProgressFill').style.width = `${persen}%`;
+            document.getElementById('chip1').classList.toggle('done', namaTerisi);
+        }
+
+        function sinkronTampilanUsia() {
+            document.querySelectorAll('#ageGroupOptions .option-btn').forEach((btn) => {
+                btn.classList.toggle('active', btn.dataset.age === selectedAge);
+            });
+        }
+
+        function sinkronTampilanReminder() {
+            document.querySelectorAll('#reminderToggleOptions .option-btn').forEach((btn) => {
+                const isOnBtn = btn.dataset.reminder === 'on';
+                btn.classList.toggle('active', isOnBtn === reminderAktif);
+            });
+            specBox.hidden = !reminderAktif;
+            offNote.hidden = reminderAktif;
+        }
+
+        petNameInput.addEventListener('input', updateProgresSurvey);
+
+        document.querySelectorAll('#ageGroupOptions .option-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                selectedAge = btn.dataset.age;
+                sinkronTampilanUsia();
+            });
+        });
+
+        document.querySelectorAll('#reminderToggleOptions .option-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                reminderAktif = btn.dataset.reminder === 'on';
+                sinkronTampilanReminder();
+            });
+        });
+
+        // =========================================
+        // 2 CUSTOM LOADING SCREEN BERBEDA (MAJU vs KEMBALI)
+        // =========================================
+        const pawLoaderOverlay = document.getElementById('pawLoaderOverlay');
+        let sedangTransisi = false;
+
+        // Simplified Loading: Paw Progress Bar 2 detik + transition end
+        function jalankanLoading(jenis = 'forward', urlTujuan = '') {
+            if (sedangTransisi) return;
+            sedangTransisi = true;
+
+            pawLoaderOverlay.classList.add('is-active');
+            pawLoaderOverlay.setAttribute('aria-hidden', 'false');
+
+            setTimeout(() => {
+                pawLoaderOverlay.classList.remove('is-active');
+                pawLoaderOverlay.setAttribute('aria-hidden', 'true');
+
+                // Wait for CSS transition (350ms) before navigating to avoid black screen
+                setTimeout(() => {
+                    if (urlTujuan) {
+                        window.location.href = urlTujuan;
+                    }
+                    sedangTransisi = false;
+                }, 350);
+            }, 2000);
+        }
+
+        backToRegisterBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            jalankanLoading('backward', backToRegisterBtn.getAttribute('href') || 'Halaman0.html');
+        });
+
+        document.getElementById('surveyForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const profilSebelumnya = JSON.parse(localStorage.getItem('anti_doomscroll_profile') || '{}');
+            const petName = petNameInput.value.trim() || 'Brotha';
+
+            const dataSurvey = {
+                ...profilSebelumnya,
+                petName: petName,
+                ageGroup: selectedAge,
+                reminderEnabled: reminderAktif,
+                focusApp: reminderAktif ? focusAppSelect.value : 'Mode Bebas',
+                dailyLimit: reminderAktif ? intervalSelect.value : '1 Jam',
+                strictness: reminderAktif ? reminderModeSelect.value : 'nonaktif'
+            };
+
+            localStorage.setItem('anti_doomscroll_survey', JSON.stringify(dataSurvey));
+            localStorage.setItem('anti_doomscroll_profile', JSON.stringify(dataSurvey));
+            localStorage.setItem('pet_name', petName);
+
+            jalankanLoading('forward', 'Halaman1_2.html');
+        });
+
+        window.addEventListener('pageshow', () => {
+            sedangTransisi = false;
+            document.body.classList.remove('is-leaving');
+            pawLoaderOverlay.classList.remove('is-active');
+            pawLoaderOverlay.setAttribute('aria-hidden', 'true');
+        });
+
+        sinkronTampilanUsia();
+        sinkronTampilanReminder();
+        updateProgresSurvey();
+    </script>
+</body>
+</html>

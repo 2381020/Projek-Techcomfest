@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desktop Dog Swarm</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      width: 260px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      text-align: center;
+    }
+    .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .timer {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #facc15;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px 10px;
+      margin-bottom: 12px;
+    }
+    button {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #475569;
+      margin-top: 0;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    #btn-back-web {
+      background: #1e293b;
+      color: #f8fafc;
+    }
+    #btn-back-web:hover {
+      background: #334155;
+    }
+    .status {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .status.is-on { color: #4ade80; font-weight: 700; }
+    .turn-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .turn-row button { flex: 1; margin-top: 0; }
+    #btn-turn-on { background: #166534; border-color: #22c55e; color: #f0fdf4; }
+    #btn-turn-on:hover { background: #15803d; }
+    #btn-turn-on.is-active { box-shadow: 0 0 0 2px #86efac; }
+    #btn-turn-off { background: #7f1d1d; border-color: #ef4444; color: #fef2f2; }
+    #btn-turn-off:hover { background: #991b1b; }
+    #btn-turn-off.is-active { box-shadow: 0 0 0 2px #fca5a5; }
+  </style>
+</head>
+<body>
+  <div class="label">Waktu Penggunaan</div>
+  <div class="timer" id="usage-timer">00:00:00</div>
+  <div class="status" id="status-text">Aktif saat sesi fokus dimulai</div>
+  <div class="turn-row">
+    <button type="button" id="btn-turn-on">Turn On</button>
+    <button type="button" id="btn-turn-off">Turn Off</button>
+  </div>
+
+  <button type="button" id="btn-back-web">Kembali ke Web</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

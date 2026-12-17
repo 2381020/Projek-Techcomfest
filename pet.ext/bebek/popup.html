@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Desktop Bebek</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 240px;
+      margin: 0;
+      padding: 14px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      text-align: center;
+    }
+    .label { font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    .timer {
+      font-size: 26px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      color: #38bdf8;
+      margin-bottom: 12px;
+    }
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #334155;
+      color: #e2e8f0;
+    }
+    button:hover { opacity: 0.92; }
+    .status {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .status.is-on { color: #4ade80; font-weight: 700; }
+    .turn-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .turn-row button { flex: 1; }
+    #btn-turn-on { background: #166534; color: #f0fdf4; }
+    #btn-turn-on:hover { background: #15803d; }
+    #btn-turn-on.is-active { box-shadow: 0 0 0 2px #86efac; }
+    #btn-turn-off { background: #7f1d1d; color: #fef2f2; }
+    #btn-turn-off:hover { background: #991b1b; }
+    #btn-turn-off.is-active { box-shadow: 0 0 0 2px #fca5a5; }
+  </style>
+</head>
+<body>
+  <div class="label">🦆 Waktu Pemakaian</div>
+  <div id="usageTimer" class="timer">00:00:00</div>
+  <div class="status" id="status-text">Aktif saat sesi fokus dimulai</div>
+  <div class="turn-row">
+    <button id="btn-turn-on">Turn On</button>
+    <button id="btn-turn-off">Turn Off</button>
+  </div>
+  <button id="btnBackToWeb">↩ Kembali ke Web</button>
+  <script src="popup.js"></script>
+</body>
+</html>

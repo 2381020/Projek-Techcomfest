@@ -1,0 +1,146 @@
+/* =========================================================
+   PAW PROGRESS BAR LOADER (dipakai bersama Halaman1/2/3)
+   ========================================================= */
+.paw-loader-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at 50% 45%, #161f33 0%, #090d16 84%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s ease;
+}
+
+.paw-loader-overlay.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.paw-loader-overlay .loader-logo-wrap,
+.paw-loader-overlay .loader-logo-box {
+    position: relative;
+    z-index: 2;
+    width: 170px;
+    height: 160px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pawLoaderLogoFloat 1.8s ease-in-out infinite alternate;
+}
+
+.paw-loader-overlay .loader-logo-wrap img,
+.paw-loader-overlay .loader-logo-box img,
+.paw-loader-overlay .loader-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    filter:
+        drop-shadow(0 0 14px rgba(255, 255, 255, 0.6))
+        drop-shadow(0 12px 28px rgba(0, 0, 0, 0.7));
+    display: block;
+}
+
+.paw-loader-overlay .loader-paw-progress {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.paw-loader-overlay .paw-node {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.16);
+    transform: rotate(var(--paw-rot, 0deg)) scale(0.88);
+    flex-shrink: 0;
+}
+
+.paw-loader-overlay .paw-node.is-small { width: 20px; height: 20px; }
+.paw-loader-overlay .paw-node.is-medium { width: 28px; height: 28px; }
+.paw-loader-overlay .paw-node.is-large { width: 36px; height: 36px; }
+
+.paw-loader-overlay .paw-node:nth-child(1) { --paw-rot: -12deg; --paw-color: #f2644e; --paw-glow: rgba(242, 100, 78, 0.65); }
+.paw-loader-overlay .paw-node:nth-child(2) { --paw-rot: 10deg;  --paw-color: #f59e0b; --paw-glow: rgba(245, 158, 11, 0.65); }
+.paw-loader-overlay .paw-node:nth-child(3) { --paw-rot: -10deg; --paw-color: #fbbf24; --paw-glow: rgba(251, 191, 36, 0.7); }
+.paw-loader-overlay .paw-node:nth-child(4) { --paw-rot: 12deg;  --paw-color: #fbbf24; --paw-glow: rgba(251, 191, 36, 0.65); }
+.paw-loader-overlay .paw-node:nth-child(5) { --paw-rot: -10deg; --paw-color: #34d399; --paw-glow: rgba(52, 211, 153, 0.65); }
+.paw-loader-overlay .paw-node:nth-child(6) { --paw-rot: 10deg;  --paw-color: #10b981; --paw-glow: rgba(16, 185, 129, 0.75); }
+
+.paw-loader-overlay .paw-icon {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.paw-loader-overlay.is-active .paw-node:nth-child(1) { animation: pawLoaderProgressFill 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards; }
+.paw-loader-overlay.is-active .paw-node:nth-child(2) { animation: pawLoaderProgressFill 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.33s forwards; }
+.paw-loader-overlay.is-active .paw-node:nth-child(3) { animation: pawLoaderProgressFill 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.61s forwards; }
+.paw-loader-overlay.is-active .paw-node:nth-child(4) { animation: pawLoaderProgressFill 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.89s forwards; }
+.paw-loader-overlay.is-active .paw-node:nth-child(5) { animation: pawLoaderProgressFill 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1.17s forwards; }
+.paw-loader-overlay.is-active .paw-node:nth-child(6) { animation: pawLoaderProgressFill 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1.45s forwards; }
+
+.paw-loader-overlay .loader-text,
+.paw-loader-overlay .loader-status-text {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #cbd5e1;
+    text-align: center;
+}
+
+@keyframes pawLoaderLogoFloat {
+    0% { transform: translateY(0px) scale(0.98); }
+    100% { transform: translateY(-7px) scale(1.03); }
+}
+
+@keyframes pawLoaderProgressFill {
+    0% {
+        color: rgba(255, 255, 255, 0.16);
+        transform: rotate(var(--paw-rot)) scale(0.85);
+        filter: none;
+    }
+    55% {
+        color: var(--paw-color);
+        transform: rotate(var(--paw-rot)) scale(1.22);
+        filter: drop-shadow(0 0 12px var(--paw-glow));
+    }
+    100% {
+        color: var(--paw-color);
+        transform: rotate(var(--paw-rot)) scale(1);
+        filter: drop-shadow(0 0 8px var(--paw-glow));
+    }
+}
+
+@media (max-width: 560px) {
+    .paw-loader-overlay .loader-logo-wrap,
+    .paw-loader-overlay .loader-logo-box {
+        width: 124px;
+        height: 112px;
+    }
+    .paw-loader-overlay .paw-node.is-small { width: 16px; height: 16px; }
+    .paw-loader-overlay .paw-node.is-medium { width: 22px; height: 22px; }
+    .paw-loader-overlay .paw-node.is-large { width: 28px; height: 28px; }
+}

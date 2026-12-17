@@ -1,0 +1,1899 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PetPause — Anti-Doomscrolling Pet</title>
+    <link rel="stylesheet" href="Base.css" />
+    <link
+      rel="stylesheet"
+      href="Hal0.css"
+      onerror="
+        this.onerror = null;
+        this.href = 'Hal0_3.css';
+      "
+    />
+  </head>
+  <body class="page-landing">
+    <!-- LOADING SCREEN GELAP DENGAN LOGO & PROGRESS BAR PAW (2 DETIK) -->
+    <div
+      class="page-transition-overlay"
+      id="pageTransitionOverlay"
+      aria-hidden="true"
+    >
+      <div class="loader-logo-wrap">
+        <img
+          src="img/logo.png"
+          alt="PetPause"
+          class="loader-logo-img"
+          onerror="
+            if (!this.dataset.tried) {
+              this.dataset.tried = '1';
+              this.src = 'img/logo.jpg';
+            } else if (this.dataset.tried === '1') {
+              this.dataset.tried = '2';
+              this.src = 'logo.png';
+            }
+          "
+        />
+      </div>
+
+      <div class="loader-paw-progress" id="loaderPawProgress">
+        <span class="paw-node is-small">
+          <svg class="paw-icon" viewBox="0 0 64 64" fill="currentColor">
+            <ellipse
+              cx="14"
+              cy="24"
+              rx="5.5"
+              ry="7.5"
+              transform="rotate(-18 14 24)"
+            />
+            <ellipse
+              cx="26"
+              cy="15"
+              rx="5.5"
+              ry="8"
+              transform="rotate(-6 26 15)"
+            />
+            <ellipse
+              cx="38"
+              cy="15"
+              rx="5.5"
+              ry="8"
+              transform="rotate(6 38 15)"
+            />
+            <ellipse
+              cx="50"
+              cy="24"
+              rx="5.5"
+              ry="7.5"
+              transform="rotate(18 50 24)"
+            />
+            <path
+              d="M32 26c-8.5 0-16 6.8-16 14.5 0 5.3 4.2 8.5 9.2 8.5 2.7 0 4.5-1.1 6.8-1.1s4.1 1.1 6.8 1.1c5 0 9.2-3.2 9.2-8.5C48 32.8 40.5 26 32 26z"
+            />
+          </svg>
+        </span>
+        <span class="paw-node is-medium">
+          <svg class="paw-icon" viewBox="0 0 64 64" fill="currentColor">
+            <ellipse
+              cx="14"
+              cy="24"
+              rx="5.5"
+              ry="7.5"
+              transform="rotate(-18 14 24)"
+            />
+            <ellipse
+              cx="26"
+              cy="15"
+              rx="5.5"
+              ry="8"
+              transform="rotate(-6 26 15)"
+            />
+            <ellipse
+              cx="38"
+              cy="15"
+              rx="5.5"
+              ry="8"
+              transform="rotate(6 38 15)"
+            />
+            <ellipse
+              cx="50"
+              cy="24"
+              rx="5.5"
+              ry="7.5"
+              transform="rotate(18 50 24)"
+            />
+            <path
+              d="M32 26c-8.5 0-16 6.8-16 14.5 0 5.3 4.2 8.5 9.2 8.5 2.7 0 4.5-1.1 6.8-1.1s4.1 1.1 6.8 1.1c5 0 9.2-3.2 9.2-8.5C48 32.8 40.5 26 32 26z"
+            />
+          </svg>
+        </span>
+        <span class="paw-node is-large">
+          <svg class="paw-icon" viewBox="0 0 64 64" fill="currentColor">
+            <ellipse
+              cx="14"
+              cy="24"
+              rx="5.5"
+              ry="7.5"
+              transform="rotate(-18 14 24)"
+            />
+            <ellipse
+              cx="26"
+              cy="15"
+              rx="5.5"
+              ry="8"
+              transform="rotate(-6 26 15)"
+            />
+            <ellipse
+              cx="38"
+              cy="15"
+              rx="5.5"
+              ry="8"
+              transform="rotate(6 38 15)"
+            />
+            <ellipse
+              cx="50"
+              cy="24"
+              rx="5.5"
+              ry="7.5"
+              transform="rotate(18 50 24)"
+            />
+            <path
+              d="M32 26c-8.5 0-16 6.8-16 14.5 0 5.3 4.2 8.5 9.2 8.5 2.7 0 4.5-1.1 6.8-1.1s4.1 1.1 6.8 1.1c5 0 9.2-3.2 9.2-8.5C48 32.8 40.5 26 32 26z"
+            />
+          </svg>
+        </span>
+        <span class="paw-node is-small">
+          <svg class="paw-icon" viewBox="0 0 64 64" fill="currentColor">
+            <ellipse
+              cx="14"
+              cy="24"
+              rx="5.5"
+              ry="7.5"
+              transform="rotate(-18 14 24)"
+            />
+            <ellipse
+              cx="26"
+              cy="15"
+              rx="5.5"
+              ry="8"
+              transform="rotate(-6 26 15)"
+            />
+            <ellipse
+              cx="38"
+              cy="15"
+              rx="5.5"
+              ry="8"
+              transform="rotate(6 38 15)"
+            />
+            <ellipse
+              cx="50"
+              cy="24"
+              rx="5.5"
+              ry="7.5"
+              transform="rotate(18 50 24)"
+            />
+            <path
+              d="M32 26c-8.5 0-16 6.8-16 14.5 0 5.3 4.2 8.5 9.2 8.5 2.7 0 4.5-1.1 6.8-1.1s4.1 1.1 6.8 1.1c5 0 9.2-3.2 9.2-8.5C48 32.8 40.5 26 32 26z"
+            />
+          </svg>
+        </span>
+        <span class="paw-node is-medium">
+          <svg class="paw-icon" viewBox="0 0 64 64" fill="currentColor">
+            <ellipse
+              cx="14"
+              cy="24"
+              rx="5.5"
+              ry="7.5"
+              transform="rotate(-18 14 24)"
+            />
+            <ellipse
+              cx="26"
+              cy="15"
+              rx="5.5"
+              ry="8"
+              transform="rotate(-6 26 15)"
+            />
+            <ellipse
+              cx="38"
+              cy="15"
+              rx="5.5"
+              ry="8"
+              transform="rotate(6 38 15)"
+            />
+            <ellipse
+              cx="50"
+              cy="24"
+              rx="5.5"
+              ry="7.5"
+              transform="rotate(18 50 24)"
+            />
+            <path
+              d="M32 26c-8.5 0-16 6.8-16 14.5 0 5.3 4.2 8.5 9.2 8.5 2.7 0 4.5-1.1 6.8-1.1s4.1 1.1 6.8 1.1c5 0 9.2-3.2 9.2-8.5C48 32.8 40.5 26 32 26z"
+            />
+          </svg>
+        </span>
+        <span class="paw-node is-large">
+          <svg class="paw-icon" viewBox="0 0 64 64" fill="currentColor">
+            <ellipse
+              cx="14"
+              cy="24"
+              rx="5.5"
+              ry="7.5"
+              transform="rotate(-18 14 24)"
+            />
+            <ellipse
+              cx="26"
+              cy="15"
+              rx="5.5"
+              ry="8"
+              transform="rotate(-6 26 15)"
+            />
+            <ellipse
+              cx="38"
+              cy="15"
+              rx="5.5"
+              ry="8"
+              transform="rotate(6 38 15)"
+            />
+            <ellipse
+              cx="50"
+              cy="24"
+              rx="5.5"
+              ry="7.5"
+              transform="rotate(18 50 24)"
+            />
+            <path
+              d="M32 26c-8.5 0-16 6.8-16 14.5 0 5.3 4.2 8.5 9.2 8.5 2.7 0 4.5-1.1 6.8-1.1s4.1 1.1 6.8 1.1c5 0 9.2-3.2 9.2-8.5C48 32.8 40.5 26 32 26z"
+            />
+          </svg>
+        </span>
+      </div>
+
+      <p class="loader-text" id="loaderText">Menyiapkan ruang fokusmu...</p>
+    </div>
+
+    <!-- PROGRESS BAR UJUNG-KE-UJUNG DENGAN LINGKARAN BESAR -->
+    <header class="top-progress-header" aria-label="Tahapan Mulai">
+      <nav class="progress-stepper">
+        <div class="progress-track-line" aria-hidden="true">
+          <span class="progress-track-fill" id="progressTrackFill"></span>
+        </div>
+
+        <button type="button" class="step-item is-active" id="step1">
+          <span class="step-circle" id="stepCircle1">1</span>
+          <span class="step-label">Akun</span>
+        </button>
+
+        <button type="button" class="step-item" id="step2">
+          <span class="step-circle" id="stepCircle2">2</span>
+          <span class="step-label">Pilih Pet</span>
+        </button>
+
+        <button type="button" class="step-item" id="step3">
+          <span class="step-circle" id="stepCircle3">3</span>
+          <span class="step-label">Mulai Fokus</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Full-Screen Background Slider 4 Hewan -->
+    <div class="fullscreen-slider-bg" aria-hidden="true">
+      <div class="hero-slider-track" id="heroSliderTrack">
+        <div class="hero-slide">
+          <img src="img/banner.jpg" alt="Background Monyet" />
+        </div>
+        <div class="hero-slide">
+          <img src="img/banner2.jpg" alt="Background Kucing" />
+        </div>
+        <div class="hero-slide">
+          <img src="img/banner3.jpg" alt="Background Anjing" />
+        </div>
+        <div class="hero-slide">
+          <img src="img/banner4.jpg" alt="Background Bebek" />
+        </div>
+      </div>
+
+      <div class="hero-edge-blur"></div>
+      <div class="fullscreen-bg-overlay"></div>
+    </div>
+
+    <!-- KOTAK TRANSPARAN DENGAN LOGO PETPAUSE & GARIS TEPI -->
+    <main class="landing-wrapper">
+      <section class="landing-card">
+        <div class="hero-brand-header">
+          <div class="hero-logo-badge">
+            <img
+              src="img/logo.png"
+              alt="Logo PetPause — Pause The Scroll"
+              class="hero-logo-img"
+              onerror="
+                if (!this.dataset.tried) {
+                  this.dataset.tried = '1';
+                  this.src = 'img/logo.jpg';
+                } else if (this.dataset.tried === '1') {
+                  this.dataset.tried = '2';
+                  this.src = 'logo.png';
+                }
+              "
+            />
+          </div>
+        </div>
+
+        <h1 id="heroTitle">Anti-Doomscrolling Pet</h1>
+        <p class="hero-subtitle">
+          Kendalikan waktu layar dan bangun kebiasaan fokus bersama teman
+          virtualmu.
+        </p>
+
+        <div class="hero-pet-info" id="heroPetInfo">
+          <span class="hero-pet-title" id="heroPetTitle">Monyet</span>
+          <p class="hero-pet-desc" id="heroPetDesc">
+            Monyet adalah istilah untuk semua anggota primata yang bukan
+            prosimia maupun kera, baik yang hidup di Dunia Lama maupun Dunia
+            Baru, serta dikenal lincah dan memiliki kecerdasan sosial tinggi.
+          </p>
+        </div>
+
+        <div class="hero-dots" id="heroDots">
+          <button
+            type="button"
+            class="hero-dot active"
+            data-index="0"
+            aria-label="Slide Monyet"
+          ></button>
+          <button
+            type="button"
+            class="hero-dot"
+            data-index="1"
+            aria-label="Slide Kucing"
+          ></button>
+          <button
+            type="button"
+            class="hero-dot"
+            data-index="2"
+            aria-label="Slide Anjing"
+          ></button>
+          <button
+            type="button"
+            class="hero-dot"
+            data-index="3"
+            aria-label="Slide Bebek"
+          ></button>
+        </div>
+
+        <!-- TOMBOL LOGIN & REGISTER (ATAS BAWAH) -->
+        <div class="auth-cta-group">
+          <button type="button" id="openLoginBtn" class="cta-btn cta-btn-login">
+            Login
+          </button>
+          <button
+            type="button"
+            id="openRegisterBtn"
+            class="cta-btn cta-btn-register"
+          >
+            Register
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL POP-UP LOGIN / REGISTER (TEMA GELAP) -->
+    <div class="auth-modal-backdrop" id="authModalBackdrop" aria-hidden="true">
+      <div
+        class="auth-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <div class="auth-modal-header">
+          <div class="modal-brand-group">
+            <img
+              src="img/logo.png"
+              alt="PetPause"
+              class="modal-brand-logo"
+              onerror="
+                if (!this.dataset.tried) {
+                  this.dataset.tried = '1';
+                  this.src = 'img/logo.jpg';
+                } else if (this.dataset.tried === '1') {
+                  this.dataset.tried = '2';
+                  this.src = 'logo.png';
+                }
+              "
+            />
+            <span class="auth-mode-title" id="authModeTitle">Login</span>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="closeModalBtn"
+            aria-label="Tutup"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <h2 id="modalTitle" class="is-hidden">Masuk atau Daftar</h2>
+        <div
+          id="authStatus"
+          class="auth-status"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <!-- FORM LOGIN -->
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="loginIdentifier">Email atau Username</label>
+            <input
+              type="text"
+              id="loginIdentifier"
+              name="identifier"
+              placeholder="Contoh: Andi atau nama@email.com"
+              autocomplete="username"
+              required
+            />
+            <span class="admin-detect-pill" id="loginAdminBadge" hidden
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"
+                /><path d="m9 12 2 2 4-4" /></svg
+              >
+              Email Admin Terdeteksi</span
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Kata Sandi</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="loginPassword"
+                name="loginPassword"
+                placeholder="Masukkan kata sandi"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-pass-btn"
+                data-target="loginPassword"
+                aria-label="Tampilkan kata sandi"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
+                  />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-options-row">
+            <label class="remember-label" for="rememberMe">
+              <input type="checkbox" id="rememberMe" checked />
+              Ingat sesi saya
+            </label>
+            <button type="button" class="forgot-link" id="forgotPassBtn">
+              Lupa sandi?
+            </button>
+          </div>
+
+          <button type="submit" id="submitLoginBtn" class="btn-submit">
+            Login &amp; Lanjut &rarr;
+          </button>
+
+          <p class="switch-link">
+            Belum punya akun?
+            <button
+              type="button"
+              class="switch-mode-btn"
+              data-switch-mode="register"
+            >
+              Register di sini
+            </button>
+          </p>
+        </form>
+
+        <!-- FORM REGISTER -->
+        <form id="registerForm" class="auth-form is-hidden" novalidate>
+          <div class="form-group">
+            <label for="username">Nama Panggilan / Username</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Contoh: Andi"
+              autocomplete="nickname"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="nama@email.com"
+              autocomplete="email"
+              required
+            />
+            <span class="admin-detect-pill" id="regAdminBadge" hidden
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"
+                /><path d="m9 12 2 2 4-4" /></svg
+              >
+              Email Admin Terdeteksi</span
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password">Kata Sandi</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Minimal 6 karakter"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-pass-btn"
+                data-target="password"
+                aria-label="Tampilkan kata sandi"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
+                  />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Konfirmasi Kata Sandi</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Ulangi kata sandi"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-pass-btn"
+                data-target="confirmPassword"
+                aria-label="Tampilkan konfirmasi kata sandi"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
+                  />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="submitDaftarBtn" class="btn-submit">
+            Register &amp; Lanjut &rarr;
+          </button>
+
+          <p class="switch-link">
+            Sudah punya akun?
+            <button
+              type="button"
+              class="switch-mode-btn"
+              data-switch-mode="login"
+            >
+              Login di sini
+            </button>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Maskot Monyet di Pojok Kanan Bawah -->
+    <div
+      class="pet-assistant"
+      id="petAssistant"
+      title="Seret aku kalau berani!"
+    >
+      <div class="pet-bubble" id="petBubble">
+        <div class="pet-bubble-header">
+          <span class="pet-sender" id="petSender">Monyet</span>
+          <button
+            type="button"
+            class="pet-mute-btn"
+            id="petMuteBtn"
+            title="Bisukan / Nyalakan Suara"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+          </button>
+        </div>
+        <p id="petMessage">
+          Udah punya akun? Login aja. Kalau belum, daftar dulu gih.
+        </p>
+
+        <form class="pet-chat-form" id="petChatForm">
+          <input
+            type="text"
+            class="pet-chat-input"
+            id="petChatInput"
+            placeholder="Ajak ngobrol..."
+            autocomplete="off"
+          />
+          <button type="submit" class="pet-chat-send" title="Kirim">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <button
+        type="button"
+        class="pet-avatar"
+        id="petAvatar"
+        title="Klik atau tarik aku!"
+      >
+        <img
+          id="petImage"
+          src="img/monyet-info.png"
+          width="175"
+          height="175"
+          draggable="false"
+          alt="Maskot Monyet"
+        />
+      </button>
+    </div>
+
+    <script>
+      const ICON_EYE =
+        '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+      const ICON_EYE_OFF =
+        '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>';
+      const ICON_VOLUME_ON =
+        '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+      const ICON_VOLUME_OFF =
+        '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>';
+      const ICON_CHECK =
+        '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+      // =========================================
+      // KONFIGURASI ADMIN & NAVIGASI
+      // =========================================
+      const ADMIN_EMAILS = [
+        "pilipekenantofisitorus@student.upi.edu",
+        "matthewomanielsimbolon719@student.upi.edu",
+        "satriawiguna@student.upi.edu",
+      ];
+
+      function cekEmailAdmin(email) {
+        return ADMIN_EMAILS.includes(
+          String(email || "")
+            .trim()
+            .toLowerCase(),
+        );
+      }
+
+      function buatNamaDefaultDariEmail(email) {
+        const prefix = String(email || "")
+          .split("@")[0]
+          .replace(/[0-9._-]+/g, " ")
+          .trim();
+        if (!prefix) return "Admin PetPause";
+        return prefix.charAt(0).toUpperCase() + prefix.slice(1);
+      }
+
+      const TUJUAN_HALAMAN_1 = "Halaman1.html";
+      const DURASI_LOADING_MS = 2000;
+      const REGISTER_LANGSUNG_PINDAH = false;
+
+      const pageTransitionOverlay = document.getElementById(
+        "pageTransitionOverlay",
+      );
+      const loaderText = document.getElementById("loaderText");
+      let sedangTransisi = false;
+
+      function bangunUrlTujuan(halamanDasar, params = {}) {
+        const searchParams = new URLSearchParams();
+        Object.entries(params).forEach(([kunci, nilai]) => {
+          if (
+            nilai !== undefined &&
+            nilai !== null &&
+            String(nilai).trim() !== ""
+          ) {
+            searchParams.set(kunci, String(nilai).trim());
+          }
+        });
+        const queryString = searchParams.toString();
+        return queryString ? `${halamanDasar}?${queryString}` : halamanDasar;
+      }
+
+      function transisiKeHalaman(
+        halamanDasar = TUJUAN_HALAMAN_1,
+        params = {},
+        pesanLoading = "Menyiapkan ruang fokusmu...",
+      ) {
+        if (sedangTransisi) return;
+        sedangTransisi = true;
+
+        const urlTujuan = bangunUrlTujuan(halamanDasar, params);
+        document.body.classList.add("is-leaving");
+
+        if (loaderText) {
+          loaderText.textContent = pesanLoading;
+        }
+        document.querySelectorAll(".paw-node").forEach((paw) => {
+          paw.style.animation = "none";
+          void paw.offsetWidth;
+          paw.style.animation = "";
+        });
+        if (pageTransitionOverlay) {
+          pageTransitionOverlay.classList.add("is-active");
+        }
+
+        setTimeout(() => {
+          window.location.href = urlTujuan;
+        }, DURASI_LOADING_MS);
+      }
+
+      async function fetchDenganTimeout(url, options = {}, timeoutMs = 2500) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          return await fetch(url, { ...options, signal: controller.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      // =========================================
+      // 1. FULL BACKGROUND SLIDER
+      // =========================================
+      const heroSliderTrack = document.getElementById("heroSliderTrack");
+      const heroPetInfo = document.getElementById("heroPetInfo");
+      const heroPetTitle = document.getElementById("heroPetTitle");
+      const heroPetDesc = document.getElementById("heroPetDesc");
+      const heroDots = document.querySelectorAll(".hero-dot");
+
+      const infoHewanBanner = [
+        {
+          judul: "Monyet",
+          deskripsi:
+            "Monyet adalah istilah untuk semua anggota primata yang bukan prosimia maupun kera, baik yang hidup di Dunia Lama maupun Dunia Baru, serta dikenal lincah dan memiliki kecerdasan sosial tinggi.",
+        },
+        {
+          judul: "Kucing",
+          deskripsi:
+            "Kucing (Felis silvestris catus) adalah mamalia karnivora kecil yang telah berbaur dengan kehidupan manusia selama ribuan tahun dan dikenal memiliki indra pendengaran serta keseimbangan yang tajam.",
+        },
+        {
+          judul: "Anjing",
+          deskripsi:
+            "Anjing (Canis lupus familiaris) adalah mamalia karnivora yang telah mengalami domestikasi dari serigala sejak zaman prasejarah serta dikenal setia, aktif, dan memiliki penciuman tajam.",
+        },
+        {
+          judul: "Bebek",
+          deskripsi:
+            "Bebek adalah nama umum untuk beberapa spesies burung dalam famili Anatidae yang berukuran lebih kecil daripada angsa dan umumnya hidup di perairan tawar maupun laut.",
+        },
+      ];
+
+      let slideAktif = 0;
+      let arahSlide = 1;
+      let timerSlider = null;
+      let timerBlurSlide = null;
+
+      function pindahSlide(indeksBaru) {
+        const totalSlide = infoHewanBanner.length;
+        const indeksTujuan = Math.max(0, Math.min(totalSlide - 1, indeksBaru));
+
+        if (indeksTujuan >= totalSlide - 1) arahSlide = -1;
+        else if (indeksTujuan <= 0) arahSlide = 1;
+
+        if (indeksTujuan !== slideAktif) {
+          heroSliderTrack.classList.add("is-sliding");
+          clearTimeout(timerBlurSlide);
+          timerBlurSlide = setTimeout(() => {
+            heroSliderTrack.classList.remove("is-sliding");
+          }, 850);
+        }
+
+        slideAktif = indeksTujuan;
+        heroSliderTrack.style.transform = `translateX(-${slideAktif * 100}%)`;
+
+        heroPetInfo.classList.remove("slide-text-in");
+        void heroPetInfo.offsetWidth;
+        heroPetTitle.textContent = infoHewanBanner[slideAktif].judul;
+        heroPetDesc.textContent = infoHewanBanner[slideAktif].deskripsi;
+        heroPetInfo.classList.add("slide-text-in");
+
+        heroDots.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === slideAktif);
+        });
+      }
+
+      function mulaiAutoSlider() {
+        if (timerSlider) clearInterval(timerSlider);
+        timerSlider = setInterval(() => {
+          let berikutnya = slideAktif + arahSlide;
+          if (berikutnya >= infoHewanBanner.length) {
+            arahSlide = -1;
+            berikutnya = slideAktif + arahSlide;
+          } else if (berikutnya < 0) {
+            arahSlide = 1;
+            berikutnya = slideAktif + arahSlide;
+          }
+          pindahSlide(berikutnya);
+        }, 5000);
+      }
+
+      heroDots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          pindahSlide(parseInt(dot.dataset.index, 10));
+          mulaiAutoSlider();
+        });
+      });
+
+      mulaiAutoSlider();
+
+      // =========================================
+      // 2. KONTROL PROGRESS BAR
+      // =========================================
+      const step1 = document.getElementById("step1");
+      const step2 = document.getElementById("step2");
+      const step3 = document.getElementById("step3");
+      const stepCircle1 = document.getElementById("stepCircle1");
+      const stepCircle2 = document.getElementById("stepCircle2");
+      const stepCircle3 = document.getElementById("stepCircle3");
+      const progressTrackFill = document.getElementById("progressTrackFill");
+
+      function aturProgress(tahap) {
+        [step1, step2, step3].forEach((el) =>
+          el.classList.remove("is-active", "is-done"),
+        );
+        stepCircle1.textContent = "1";
+        stepCircle2.textContent = "2";
+        stepCircle3.textContent = "3";
+        progressTrackFill.style.background = "#f59e0b";
+
+        if (tahap === 1) {
+          step1.classList.add("is-active");
+          progressTrackFill.style.width = "0%";
+        } else if (tahap === 1.5) {
+          step1.classList.add("is-active");
+          progressTrackFill.style.width = "25%";
+        } else if (tahap === 2) {
+          step1.classList.add("is-done");
+          stepCircle1.innerHTML = ICON_CHECK;
+          step2.classList.add("is-active");
+          progressTrackFill.style.width = "50%";
+          progressTrackFill.style.background =
+            "linear-gradient(90deg, #10b981, #f59e0b)";
+        } else if (tahap === 3) {
+          step1.classList.add("is-done");
+          step2.classList.add("is-done");
+          stepCircle1.innerHTML = ICON_CHECK;
+          stepCircle2.innerHTML = ICON_CHECK;
+          step3.classList.add("is-active");
+          progressTrackFill.style.width = "100%";
+          progressTrackFill.style.background = "#10b981";
+        }
+      }
+
+      // =========================================
+      // 3. MODAL LOGIN & REGISTER + DETEKSI ADMIN
+      // =========================================
+      const authModalBackdrop = document.getElementById("authModalBackdrop");
+      const openLoginBtn = document.getElementById("openLoginBtn");
+      const openRegisterBtn = document.getElementById("openRegisterBtn");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const authModeTitle = document.getElementById("authModeTitle");
+      const authStatus = document.getElementById("authStatus");
+
+      const loginForm = document.getElementById("loginForm");
+      const loginIdentifierInput = document.getElementById("loginIdentifier");
+      const loginPasswordInput = document.getElementById("loginPassword");
+      const rememberMeInput = document.getElementById("rememberMe");
+      const forgotPassBtn = document.getElementById("forgotPassBtn");
+      const submitLoginBtn = document.getElementById("submitLoginBtn");
+      const loginAdminBadge = document.getElementById("loginAdminBadge");
+
+      const registerForm = document.getElementById("registerForm");
+      const submitDaftarBtn = document.getElementById("submitDaftarBtn");
+      const usernameInput = document.getElementById("username");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const confirmPasswordInput = document.getElementById("confirmPassword");
+      const regAdminBadge = document.getElementById("regAdminBadge");
+
+      const STORAGE_USERS_KEY = "pet_users";
+
+      function perbaruiIndikatorAdmin() {
+        if (loginAdminBadge) {
+          loginAdminBadge.hidden = !cekEmailAdmin(loginIdentifierInput.value);
+        }
+        if (regAdminBadge) {
+          regAdminBadge.hidden = !cekEmailAdmin(emailInput.value);
+        }
+      }
+
+      loginIdentifierInput.addEventListener("input", perbaruiIndikatorAdmin);
+      emailInput.addEventListener("input", perbaruiIndikatorAdmin);
+
+      function tampilkanStatus(pesan, tipe = "info") {
+        authStatus.textContent = pesan;
+        authStatus.className = `auth-status is-${tipe}`;
+      }
+
+      function bersihkanStatus() {
+        authStatus.textContent = "";
+        authStatus.className = "auth-status";
+      }
+
+      function resetTombolForm() {
+        submitLoginBtn.disabled = false;
+        submitLoginBtn.textContent = "Login & Lanjut →";
+        submitDaftarBtn.disabled = false;
+        submitDaftarBtn.textContent = "Register & Lanjut →";
+      }
+
+      function resetTampilanSandi() {
+        [loginPasswordInput, passwordInput, confirmPasswordInput].forEach(
+          (input) => {
+            if (input) input.type = "password";
+          },
+        );
+        document.querySelectorAll(".toggle-pass-btn").forEach((btn) => {
+          btn.innerHTML = ICON_EYE;
+        });
+      }
+
+      function ambilDaftarAkun() {
+        try {
+          const raw = JSON.parse(
+            localStorage.getItem(STORAGE_USERS_KEY) || "[]",
+          );
+          return Array.isArray(raw)
+            ? raw.filter((u) => u && u.username && u.email)
+            : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function simpanDaftarAkun(users) {
+        try {
+          localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+        } catch {}
+      }
+
+      function ambilSesiAktif() {
+        try {
+          const sesi =
+            localStorage.getItem("pet_current_user") ||
+            sessionStorage.getItem("pet_current_user");
+          if (sesi) return JSON.parse(sesi);
+          if (
+            localStorage.getItem("pet_logged_in") === "true" &&
+            localStorage.getItem("pet_username")
+          ) {
+            const savedEmail = localStorage.getItem("pet_email") || "";
+            const isAdmin =
+              cekEmailAdmin(savedEmail) ||
+              localStorage.getItem("pet_is_admin") === "true";
+            return {
+              username: localStorage.getItem("pet_username"),
+              email: savedEmail,
+              role: isAdmin ? "admin" : "user",
+              isAdmin,
+            };
+          }
+        } catch {}
+        return null;
+      }
+
+      function simpanSesiAktif(user, remember = true) {
+        const isAdmin =
+          cekEmailAdmin(user.email) ||
+          user.role === "admin" ||
+          user.isAdmin === true;
+        const roleStr = isAdmin ? "admin" : "user";
+
+        try {
+          localStorage.setItem("pet_username", user.username);
+          localStorage.setItem("pet_email", user.email || "");
+          localStorage.setItem("pet_logged_in", "true");
+          localStorage.setItem("pet_role", roleStr);
+          localStorage.setItem("pet_is_admin", String(isAdmin));
+
+          const payload = JSON.stringify({
+            username: user.username,
+            email: user.email || "",
+            role: roleStr,
+            isAdmin: isAdmin,
+            loginAt: new Date().toISOString(),
+          });
+
+          if (remember) {
+            localStorage.setItem("pet_current_user", payload);
+            sessionStorage.removeItem("pet_current_user");
+          } else {
+            sessionStorage.setItem("pet_current_user", payload);
+            localStorage.removeItem("pet_current_user");
+          }
+
+          // Sinkronkan status admin ke profil & survey untuk Halaman 1, 2, dan 3
+          const profilLama = JSON.parse(
+            localStorage.getItem("anti_doomscroll_profile") || "{}",
+          );
+          const surveyLama = JSON.parse(
+            localStorage.getItem("anti_doomscroll_survey") || "{}",
+          );
+          localStorage.setItem(
+            "anti_doomscroll_profile",
+            JSON.stringify({
+              ...profilLama,
+              username: user.username,
+              email: user.email || profilLama.email || "",
+              role: roleStr,
+              isAdmin: isAdmin,
+            }),
+          );
+          localStorage.setItem(
+            "anti_doomscroll_survey",
+            JSON.stringify({
+              ...surveyLama,
+              username: user.username,
+              email: user.email || surveyLama.email || "",
+              role: roleStr,
+              isAdmin: isAdmin,
+            }),
+          );
+        } catch {}
+
+        return isAdmin;
+      }
+
+      function bukaModalAuth(mode, bunyikan = true) {
+        const isLogin = mode !== "register";
+        authModalBackdrop.classList.add("is-open");
+        authModalBackdrop.setAttribute("aria-hidden", "false");
+
+        authModeTitle.textContent = isLogin ? "Login" : "Register";
+
+        loginForm.classList.toggle("is-hidden", !isLogin);
+        registerForm.classList.toggle("is-hidden", isLogin);
+        bersihkanStatus();
+        resetTombolForm();
+        perbaruiIndikatorAdmin();
+        aturProgress(1.5);
+
+        if (bunyikan) {
+          if (isLogin) {
+            ubahEkspresi("cool", "Masukin email sama sandimu, yuk.", true);
+          } else {
+            ubahEkspresi(
+              "senang",
+              "Isi datanya dulu biar akunmu kesimpen.",
+              true,
+            );
+          }
+        }
+
+        setTimeout(() => {
+          if (isLogin) loginIdentifierInput.focus();
+          else usernameInput.focus();
+        }, 90);
+      }
+
+      function tutupModalAuth() {
+        authModalBackdrop.classList.remove("is-open");
+        authModalBackdrop.setAttribute("aria-hidden", "true");
+        bersihkanStatus();
+        resetTampilanSandi();
+        if (!sedangTransisi) aturProgress(1);
+      }
+
+      function lanjutKeHalaman1(user, mode = "login") {
+        const isAdmin =
+          cekEmailAdmin(user.email) ||
+          user.role === "admin" ||
+          user.isAdmin === true;
+        authModalBackdrop.classList.remove("is-open");
+        authModalBackdrop.setAttribute("aria-hidden", "true");
+        aturProgress(2);
+
+        transisiKeHalaman(
+          TUJUAN_HALAMAN_1,
+          {
+            username: user.username,
+            email: user.email || "",
+            role: isAdmin ? "admin" : "user",
+            mode,
+          },
+          isAdmin
+            ? `Selamat datang Admin ${user.username}, menyiapkan ruang kendali...`
+            : `Halo ${user.username}, menyiapkan tahap berikutnya...`,
+        );
+      }
+
+      // Event Stepper Header
+      step1.addEventListener("click", () => {
+        ubahEkspresi("info1", "Login atau daftar dulu biar akunmu aman.", true);
+        bukaModalAuth("login", false);
+      });
+
+      step2.addEventListener("click", () => {
+        const sesi = ambilSesiAktif();
+        if (sesi && sesi.username) {
+          const isAdmin =
+            cekEmailAdmin(sesi.email) || sesi.role === "admin" || sesi.isAdmin;
+          ubahEkspresi(
+            "senang",
+            `Oke ${sesi.username}, langsung lanjut ke Halaman 1!`,
+            true,
+          );
+          aturProgress(2);
+          transisiKeHalaman(
+            TUJUAN_HALAMAN_1,
+            {
+              username: sesi.username,
+              email: sesi.email || "",
+              role: isAdmin ? "admin" : "user",
+              mode: "session",
+            },
+            `Halo ${sesi.username}, menyiapkan tahap berikutnya...`,
+          );
+        } else {
+          ubahEkspresi(
+            "info1",
+            "Login atau daftar dulu ya biar bisa lanjut ke Halaman 1.",
+            true,
+          );
+          bukaModalAuth("login", false);
+        }
+      });
+
+      step3.addEventListener("click", () => {
+        ubahEkspresi(
+          "cool",
+          "Nanti habis pilih pet di Halaman 1, aku temenin biar kamu nggak keterusan scroll.",
+          true,
+        );
+      });
+
+      // Event Tombol Utama & Modal
+      openLoginBtn.addEventListener("click", () =>
+        bukaModalAuth("login", true),
+      );
+
+      openRegisterBtn.addEventListener("click", () => {
+        if (REGISTER_LANGSUNG_PINDAH) {
+          aturProgress(2);
+          ubahEkspresi("senang", "Yuk langsung lanjut ke Halaman 1!", true);
+          transisiKeHalaman(
+            TUJUAN_HALAMAN_1,
+            { mode: "register" },
+            "Menyiapkan ruang fokusmu...",
+          );
+          return;
+        }
+        bukaModalAuth("register", true);
+      });
+
+      closeModalBtn.addEventListener("click", tutupModalAuth);
+      authModalBackdrop.addEventListener("click", (e) => {
+        if (e.target === authModalBackdrop) tutupModalAuth();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Escape" &&
+          authModalBackdrop.classList.contains("is-open")
+        ) {
+          tutupModalAuth();
+        }
+      });
+
+      document.querySelectorAll("[data-switch-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (
+            btn.dataset.switchMode === "register" &&
+            REGISTER_LANGSUNG_PINDAH
+          ) {
+            tutupModalAuth();
+            aturProgress(2);
+            transisiKeHalaman(
+              TUJUAN_HALAMAN_1,
+              { mode: "register" },
+              "Menyiapkan ruang fokusmu...",
+            );
+            return;
+          }
+          bukaModalAuth(btn.dataset.switchMode, true);
+        });
+      });
+
+      document.querySelectorAll(".toggle-pass-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.target);
+          if (!target) return;
+          const show = target.type === "password";
+          target.type = show ? "text" : "password";
+          btn.innerHTML = show ? ICON_EYE_OFF : ICON_EYE;
+        });
+      });
+
+      forgotPassBtn.addEventListener("click", () => {
+        const users = ambilDaftarAkun();
+        if (users.length === 0) {
+          tampilkanStatus(
+            "Belum ada akun tersimpan di browser ini. Silakan Register dulu.",
+            "info",
+          );
+          ubahEkspresi(
+            "info1",
+            "Belum ada akun kesimpen di sini. Daftar dulu aja.",
+            true,
+          );
+        } else {
+          const terakhir = users[users.length - 1];
+          tampilkanStatus(
+            `Hint akun terakhir: ${terakhir.username} (${terakhir.email})`,
+            "info",
+          );
+          ubahEkspresi(
+            "info2",
+            `Akun terakhir yang kesimpen di sini punya ${terakhir.username}.`,
+            true,
+          );
+        }
+      });
+
+      // SUBMIT LOGIN -> DETEKSI ADMIN & TRANSISI KE HALAMAN 1
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        bersihkanStatus();
+
+        const identitas = loginIdentifierInput.value.trim();
+        const sandi = loginPasswordInput.value;
+
+        if (!identitas) {
+          loginIdentifierInput.focus();
+          tampilkanStatus("Email atau username tidak boleh kosong.", "error");
+          ubahEkspresi(
+            "marah",
+            "Email atau usernamenya diisi dulu dong.",
+            true,
+          );
+          return;
+        }
+        if (!sandi) {
+          loginPasswordInput.focus();
+          tampilkanStatus("Kata sandi wajib diisi.", "error");
+          ubahEkspresi("marah", "Sandinya masih kosong tuh.", true);
+          return;
+        }
+
+        submitLoginBtn.disabled = true;
+        submitLoginBtn.textContent = "Memeriksa Akun...";
+
+        let userValid = null;
+        let ditolakServer = false;
+        let pesanErrorServer = "";
+
+        try {
+          const res = await fetchDenganTimeout("/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              identifier: identitas,
+              username: identitas,
+              email: identitas,
+              password: sandi,
+            }),
+          });
+          if (res.ok) {
+            const data = await res.json().catch(() => ({}));
+            const emailRes =
+              data.email ||
+              (identitas.includes("@") ? identitas.toLowerCase() : "");
+            const adminRes = cekEmailAdmin(emailRes);
+            userValid = {
+              username:
+                data.username ||
+                (adminRes ? buatNamaDefaultDariEmail(emailRes) : identitas),
+              email: emailRes,
+              role: adminRes ? "admin" : "user",
+              isAdmin: adminRes,
+            };
+          } else if (res.status === 400 || res.status === 401) {
+            const errData = await res.json().catch(() => ({}));
+            ditolakServer = true;
+            pesanErrorServer =
+              errData.error ||
+              errData.message ||
+              "Email/username atau kata sandi salah.";
+          }
+        } catch {
+          // Mode offline: fallback ke localStorage
+        }
+
+        if (!userValid && !ditolakServer) {
+          const users = ambilDaftarAkun();
+          const idLower = identitas.toLowerCase();
+          const cocok = users.find(
+            (u) =>
+              (u.email.toLowerCase() === idLower ||
+                u.username.toLowerCase() === idLower) &&
+              u.password === sandi,
+          );
+
+          if (cocok) {
+            const isAdmin = cekEmailAdmin(cocok.email);
+            cocok.role = isAdmin ? "admin" : "user";
+            cocok.isAdmin = isAdmin;
+            simpanDaftarAkun(users);
+            userValid = cocok;
+          } else if (cekEmailAdmin(idLower)) {
+            // Otomatis aktifkan akses admin untuk 3 email khusus UPI meski belum register di browser ini
+            const akunAdminBaru = {
+              username: buatNamaDefaultDariEmail(idLower),
+              email: idLower,
+              password: sandi,
+              role: "admin",
+              isAdmin: true,
+              createdAt: new Date().toISOString(),
+            };
+            const sudahTerdaftar = users.some(
+              (u) => u.email.toLowerCase() === idLower,
+            );
+            if (!sudahTerdaftar) {
+              users.push(akunAdminBaru);
+              simpanDaftarAkun(users);
+              userValid = akunAdminBaru;
+            }
+          }
+        }
+
+        if (!userValid) {
+          resetTombolForm();
+          const pesanGagal =
+            pesanErrorServer ||
+            "Akun tidak ditemukan atau sandi salah. Sudah Register belum?";
+          tampilkanStatus(pesanGagal, "error");
+          ubahEkspresi(
+            "marah",
+            "Akunnya nggak ketemu atau sandinya keliru.",
+            true,
+          );
+          return;
+        }
+
+        const isAdmin = simpanSesiAktif(userValid, rememberMeInput.checked);
+        if (isAdmin) {
+          tampilkanStatus(
+            `Login Admin berhasil (${userValid.email})! Hak akses Admin aktif...`,
+            "success",
+          );
+          ubahEkspresi(
+            "cool",
+            `Halo Admin ${userValid.username}, akses Admin siap digunakan!`,
+            true,
+          );
+        } else {
+          tampilkanStatus("Berhasil login! Menuju Halaman 1...", "success");
+          ubahEkspresi(
+            "cool",
+            `Sip ${userValid.username}, kita lanjut ke Halaman 1.`,
+            true,
+          );
+        }
+        lanjutKeHalaman1(userValid, "login");
+      });
+
+      // SUBMIT REGISTER -> DETEKSI ADMIN & TRANSISI KE HALAMAN 1
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        bersihkanStatus();
+
+        const namaVal = usernameInput.value.trim();
+        const emailVal = emailInput.value.trim().toLowerCase();
+        const sandiVal = passwordInput.value;
+        const konfirmasiVal = confirmPasswordInput.value;
+        const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (namaVal.length < 2) {
+          usernameInput.focus();
+          tampilkanStatus(
+            "Nama panggilan / username minimal 2 karakter.",
+            "error",
+          );
+          ubahEkspresi(
+            "marah",
+            "Nama panggilannya diisi dulu minimal 2 huruf.",
+            true,
+          );
+          return;
+        }
+        if (!regexEmail.test(emailVal)) {
+          emailInput.focus();
+          tampilkanStatus(
+            "Format email belum valid (contoh: nama@email.com).",
+            "error",
+          );
+          ubahEkspresi("marah", "Format emailnya belum bener tuh.", true);
+          return;
+        }
+        if (sandiVal.length < 6) {
+          passwordInput.focus();
+          tampilkanStatus("Kata sandi minimal 6 karakter.", "error");
+          ubahEkspresi("marah", "Sandinya minimal 6 karakter biar aman.", true);
+          return;
+        }
+        if (sandiVal !== konfirmasiVal) {
+          confirmPasswordInput.focus();
+          tampilkanStatus("Konfirmasi kata sandi tidak cocok.", "error");
+          ubahEkspresi("marah", "Konfirmasi sandinya belum sama.", true);
+          return;
+        }
+
+        const users = ambilDaftarAkun();
+        const sudahAda = users.some(
+          (u) =>
+            u.email.toLowerCase() === emailVal ||
+            u.username.toLowerCase() === namaVal.toLowerCase(),
+        );
+        if (sudahAda) {
+          tampilkanStatus(
+            "Username atau email sudah terdaftar. Silakan Login!",
+            "error",
+          );
+          ubahEkspresi("info1", "Akun ini udah ada, langsung Login aja.", true);
+          return;
+        }
+
+        submitDaftarBtn.disabled = true;
+        submitDaftarBtn.textContent = "Menyimpan Data...";
+
+        const isAdmin = cekEmailAdmin(emailVal);
+
+        try {
+          const res = await fetchDenganTimeout("/daftar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username: namaVal,
+              email: emailVal,
+              password: sandiVal,
+              role: isAdmin ? "admin" : "user",
+              isAdmin: isAdmin,
+            }),
+          });
+          if (res.status === 400 || res.status === 409) {
+            const errData = await res.json().catch(() => ({}));
+            resetTombolForm();
+            tampilkanStatus(
+              errData.error ||
+                errData.message ||
+                "Gagal mendaftar. Coba data lain.",
+              "error",
+            );
+            ubahEkspresi(
+              "marah",
+              "Pendaftarannya ditolak server, cek lagi datanya ya.",
+              true,
+            );
+            return;
+          }
+        } catch {
+          // Mode offline: simpan ke localStorage
+        }
+
+        const akunBaru = {
+          username: namaVal,
+          email: emailVal,
+          password: sandiVal,
+          role: isAdmin ? "admin" : "user",
+          isAdmin: isAdmin,
+          createdAt: new Date().toISOString(),
+        };
+        users.push(akunBaru);
+        simpanDaftarAkun(users);
+        simpanSesiAktif(akunBaru, true);
+
+        if (isAdmin) {
+          tampilkanStatus(
+            `Akun Admin ${namaVal} berhasil dibuat! Akses Admin aktif...`,
+            "success",
+          );
+          ubahEkspresi(
+            "cool",
+            `Mantap Admin ${namaVal}, akun adminmu sudah aktif!`,
+            true,
+          );
+        } else {
+          tampilkanStatus(
+            `Akun ${namaVal} berhasil dibuat! Menuju Halaman 1...`,
+            "success",
+          );
+          ubahEkspresi(
+            "cool",
+            `Oke ${namaVal}, akunmu udah jadi. Yuk lanjut!`,
+            true,
+          );
+        }
+        lanjutKeHalaman1(akunBaru, "register");
+      });
+
+      // =========================================
+      // 4. MASKOT MONYET + DRAG + OBROLAN
+      // =========================================
+      const petAssistant = document.getElementById("petAssistant");
+      const petBubble = document.getElementById("petBubble");
+      const petSender = document.getElementById("petSender");
+      const petMessage = document.getElementById("petMessage");
+      const petAvatar = document.getElementById("petAvatar");
+      const petImage = document.getElementById("petImage");
+      const petMuteBtn = document.getElementById("petMuteBtn");
+      const petChatForm = document.getElementById("petChatForm");
+      const petChatInput = document.getElementById("petChatInput");
+
+      const gambarEkspresi = {
+        info1: "img/monyet-info.png",
+        info2: "img/monyet-info.png",
+        senang: "img/monyet-senang.png",
+        marah: "img/monyet-marah.png",
+        cool: "img/monyet-cool.png",
+      };
+
+      petImage.onerror = function () {
+        this.onerror = null;
+        this.src = "img/monyet-senang.png";
+      };
+
+      const frameLari = [
+        "img/monyet-lari1.png",
+        "img/monyet-lari2.png",
+        "img/monyet-lari3.png",
+        "img/monyet-lari4.png",
+      ];
+      frameLari.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+
+      const suaraEkspresi = {
+        info1: "audio/monyet-info1.mpeg",
+        info2: "audio/monyet-info2.mpeg",
+        senang: "audio/monyet-senang.mpeg",
+        marah: "audio/monyet-marah.mpeg",
+        cool: "audio/monyet-cool.mpeg",
+      };
+      const suaraUtama = "audio/monyet-info1.mpeg";
+
+      const daftarMode = ["info1", "senang", "info2", "marah", "cool"];
+      let indeksKlik = 0;
+      let modeSebelumnya = "info1";
+      let audioAktif = null;
+      let suaraDibisukan = false;
+
+      function hentikanSuara() {
+        if (audioAktif) {
+          audioAktif.pause();
+          audioAktif.currentTime = 0;
+        }
+      }
+
+      function putarSuaraMonyet(mode) {
+        if (suaraDibisukan) return;
+        hentikanSuara();
+        const audio = new Audio(suaraEkspresi[mode] || suaraUtama);
+        audio.volume = 0.85;
+        audioAktif = audio;
+        audio.play().catch(() => {});
+      }
+
+      petMuteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        suaraDibisukan = !suaraDibisukan;
+        petMuteBtn.innerHTML = suaraDibisukan
+          ? ICON_VOLUME_OFF
+          : ICON_VOLUME_ON;
+        petMuteBtn.classList.toggle("muted", suaraDibisukan);
+        if (suaraDibisukan) hentikanSuara();
+        else putarSuaraMonyet(modeSebelumnya);
+      });
+
+      let sedangDigeser = false;
+      let pernahDigeser = false;
+      let blokirKlikSetelahGeser = false;
+      let offsetX = 0,
+        offsetY = 0;
+      let posisiAwalKursorX = 0,
+        posisiAwalKursorY = 0;
+      let rectAwalLeft = 0,
+        rectAwalTop = 0;
+      let timerKembali = null,
+        intervalLari = null;
+
+      function ambilOffsetRumah() {
+        return window.innerWidth <= 560
+          ? { right: 12, bottom: 10 }
+          : { right: 24, bottom: 14 };
+      }
+
+      function hentikanAnimasiLari() {
+        if (intervalLari) {
+          clearInterval(intervalLari);
+          intervalLari = null;
+        }
+        if (timerKembali) {
+          clearTimeout(timerKembali);
+          timerKembali = null;
+        }
+        petAssistant.classList.remove("returning");
+        petAvatar.classList.remove("anim-lari", "lari-kiri");
+      }
+
+      function ubahEkspresi(mode, teks, paksaSuara = false) {
+        hentikanAnimasiLari();
+        petAssistant.style.transition = "";
+        petImage.src = gambarEkspresi[mode] || gambarEkspresi.info1;
+        petSender.textContent = "Monyet";
+        petMessage.textContent = teks;
+
+        petBubble.classList.remove(
+          "mode-info1",
+          "mode-info2",
+          "mode-senang",
+          "mode-marah",
+          "mode-cool",
+          "pop",
+        );
+        petAvatar.classList.remove("anim-marah", "anim-cool");
+        void petBubble.offsetWidth;
+
+        petBubble.classList.add(`mode-${mode}`, "pop");
+        if (mode === "marah") petAvatar.classList.add("anim-marah");
+        if (mode === "cool" || mode === "senang")
+          petAvatar.classList.add("anim-cool");
+
+        if (mode !== modeSebelumnya || paksaSuara) {
+          putarSuaraMonyet(mode);
+          modeSebelumnya = mode;
+        }
+      }
+
+      function mulaiGeser(cx, cy) {
+        hentikanAnimasiLari();
+        const rect = petAssistant.getBoundingClientRect();
+        sedangDigeser = true;
+        pernahDigeser = false;
+        posisiAwalKursorX = cx;
+        posisiAwalKursorY = cy;
+        rectAwalLeft = rect.left;
+        rectAwalTop = rect.top;
+        offsetX = cx - rect.left;
+        offsetY = cy - rect.top;
+      }
+
+      function prosesGeser(cx, cy) {
+        if (!sedangDigeser) return;
+        if (
+          !pernahDigeser &&
+          (Math.abs(cx - posisiAwalKursorX) > 5 ||
+            Math.abs(cy - posisiAwalKursorY) > 5)
+        ) {
+          pernahDigeser = true;
+          petAssistant.style.right = "auto";
+          petAssistant.style.bottom = "auto";
+          petAssistant.style.left = rectAwalLeft + "px";
+          petAssistant.style.top = rectAwalTop + "px";
+          petAssistant.classList.add("dragging");
+          ubahEkspresi("marah", "Woy, mau dibawa ke mana nih?! Lepasin!", true);
+        }
+        if (!pernahDigeser) return;
+        const maxX = Math.max(
+          8,
+          window.innerWidth - petAssistant.offsetWidth - 8,
+        );
+        const maxY = Math.max(
+          8,
+          window.innerHeight - petAssistant.offsetHeight - 8,
+        );
+        petAssistant.style.left =
+          Math.max(8, Math.min(cx - offsetX, maxX)) + "px";
+        petAssistant.style.top =
+          Math.max(8, Math.min(cy - offsetY, maxY)) + "px";
+      }
+
+      function selesaiGeser() {
+        if (!sedangDigeser) return;
+        sedangDigeser = false;
+        petAssistant.classList.remove("dragging");
+        if (!pernahDigeser) return;
+
+        blokirKlikSetelahGeser = true;
+        setTimeout(() => {
+          blokirKlikSetelahGeser = false;
+        }, 80);
+        hentikanSuara();
+
+        const rumah = ambilOffsetRumah();
+        const curX = parseFloat(petAssistant.style.left) || 0;
+        const curY = parseFloat(petAssistant.style.top) || 0;
+        const homeX = Math.max(
+          8,
+          window.innerWidth - petAssistant.offsetWidth - rumah.right,
+        );
+        const homeY = Math.max(
+          8,
+          window.innerHeight - petAssistant.offsetHeight - rumah.bottom,
+        );
+        const jarak = Math.hypot(homeX - curX, homeY - curY);
+        const durasi = Math.max(1200, Math.min(2300, Math.round(jarak * 2.6)));
+
+        let idxFrame = 0;
+        petImage.src = frameLari[0];
+        petAvatar.classList.add("anim-lari");
+        if (homeX < curX - 10) petAvatar.classList.add("lari-kiri");
+
+        intervalLari = setInterval(() => {
+          idxFrame = (idxFrame + 1) % frameLari.length;
+          petImage.src = frameLari[idxFrame];
+        }, 105);
+
+        petAssistant.style.transition = `left ${durasi}ms cubic-bezier(0.25, 0.46, 0.45, 0.94), top ${durasi}ms cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
+        void petAssistant.offsetWidth;
+        petAssistant.classList.add("returning");
+        petAssistant.style.left = homeX + "px";
+        petAssistant.style.top = homeY + "px";
+
+        timerKembali = setTimeout(() => {
+          hentikanAnimasiLari();
+          petAssistant.style.transition = "";
+          petAssistant.style.left = "";
+          petAssistant.style.top = "";
+          petAssistant.style.right = "";
+          petAssistant.style.bottom = "";
+          ubahEkspresi("cool", "Capek juga lari balik. Untung nyampe.", true);
+        }, durasi);
+      }
+
+      petAssistant.addEventListener("mousedown", (e) => {
+        if (e.target.closest(".pet-mute-btn, .pet-chat-form")) return;
+        e.preventDefault();
+        mulaiGeser(e.clientX, e.clientY);
+      });
+      document.addEventListener("mousemove", (e) =>
+        prosesGeser(e.clientX, e.clientY),
+      );
+      document.addEventListener("mouseup", selesaiGeser);
+      window.addEventListener("blur", selesaiGeser);
+
+      petAssistant.addEventListener(
+        "touchstart",
+        (e) => {
+          if (e.target.closest(".pet-mute-btn, .pet-chat-form")) return;
+          mulaiGeser(e.touches[0].clientX, e.touches[0].clientY);
+        },
+        { passive: true },
+      );
+      document.addEventListener(
+        "touchmove",
+        (e) => {
+          if (!sedangDigeser) return;
+          e.preventDefault();
+          prosesGeser(e.touches[0].clientX, e.touches[0].clientY);
+        },
+        { passive: false },
+      );
+      document.addEventListener("touchend", selesaiGeser);
+
+      petChatForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const pesan = petChatInput.value.trim();
+        if (!pesan) return;
+        const namaUser = localStorage.getItem("pet_username") || "Teman";
+        petChatInput.value = "";
+        ubahEkspresi("info1", "Bentar, mikir dulu...", false);
+
+        try {
+          const res = await fetchDenganTimeout(
+            "/chat-pet",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                pesan,
+                username: namaUser,
+                pet: "monyet",
+                petName: "Brotha",
+              }),
+            },
+            4000,
+          );
+          if (!res.ok) throw new Error("offline");
+          const data = await res.json();
+          ubahEkspresi(
+            data.ekspresi || "cool",
+            data.balasan || "Siap, gas fokus!",
+            true,
+          );
+        } catch {
+          ubahEkspresi(
+            "info1",
+            "Lagi offline nih, jalanin Contoh.py dulu ya biar aku bisa jawab.",
+            true,
+          );
+        }
+      });
+
+      petAvatar.addEventListener("click", () => {
+        if (blokirKlikSetelahGeser) return;
+        indeksKlik = (indeksKlik + 1) % daftarMode.length;
+        const mode = daftarMode[indeksKlik];
+        const pesanSantai = {
+          info1: "Login kalau udah punya akun, atau daftar dulu aja.",
+          senang: "Nanti di Halaman 1 kamu bisa lanjut pilih temen fokusmu.",
+          info2: "Inget ya, sandi minimal 6 karakter biar aman.",
+          marah: "Jangan kebanyakan scroll medsos mulu ah.",
+          cool: "Santai, yang penting konsisten aja.",
+        };
+        ubahEkspresi(mode, pesanSantai[mode], true);
+      });
+
+      // =========================================
+      // 5. INISIALISASI & RESET SAAT KEMBALI (BFCACHE)
+      // =========================================
+      function inisialisasiHalaman() {
+        sedangTransisi = false;
+        document.body.classList.remove("is-leaving");
+        if (pageTransitionOverlay) {
+          pageTransitionOverlay.classList.remove("is-active");
+        }
+        resetTombolForm();
+        aturProgress(1);
+
+        const lastEmail =
+          localStorage.getItem("pet_email") ||
+          localStorage.getItem("pet_username");
+        if (lastEmail && !loginIdentifierInput.value) {
+          loginIdentifierInput.value = lastEmail;
+        }
+        perbaruiIndikatorAdmin();
+      }
+
+      inisialisasiHalaman();
+      window.addEventListener("pageshow", inisialisasiHalaman);
+    </script>
+  </body>
+</html>
+ 

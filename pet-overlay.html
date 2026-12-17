@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Desktop Pet Overlay</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      font-family: "Segoe UI", sans-serif;
+    }
+    .pet-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 10px;
+      -webkit-app-region: drag;
+      cursor: grab;
+      transition: opacity 0.2s ease;
+    }
+    .pet-stage.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .speech-bubble {
+      background: rgba(30, 30, 46, 0.94);
+      color: #f8fafc;
+      border: 1.5px solid #fbbf24;
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: center;
+      max-width: 195px;
+      margin-bottom: 6px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      animation: floatBubble 2.5s ease-in-out infinite;
+    }
+    .name-tag {
+      background: rgba(15, 23, 42, 0.85);
+      color: #4ade80;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .pet-sprite {
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: bouncePet 1.8s ease-in-out infinite;
+    }
+    .pet-sprite img, .pet-sprite svg {
+      width: 115px;
+      height: 115px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+    .pet-sprite .icon-fallback {
+      width: 84px;
+      height: 84px;
+      fill: none;
+      stroke: #f59e0b;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    @keyframes bouncePet {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes floatBubble {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="pet-stage" id="petStage">
+    <div class="speech-bubble" id="bubbleText">Fokus dulu ya!</div>
+    <div class="name-tag" id="nameTag">Pendamping</div>
+    <div class="pet-sprite" id="petSprite"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    let currentState = {
+      pet: (params.get("pet") || localStorage.getItem("selected_pet") || "monyet").toLowerCase(),
+      petName: (params.get("petName") || localStorage.getItem("pet_name") || "Pendamping").trim(),
+      enabled: localStorage.getItem("pet_overlay_enabled") !== "false"
+    };
+
+    const pesanAwal = {
+      monyet: "Uh-ah! Jangan kebablasan scroll ya!",
+      kucing: "Meow~ Fokus pelan-pelan, aku temani.",
+      anjing: "Guk! Ayo selesaikan target hari ini!",
+      bebek: "Kwek~ Jaga ritme kerjamu tetap santai!",
+    };
+
+    const svgHewan = {
+      monyet: `<img src="img/monyet-senang.png" alt="Monyet" onerror="this.outerHTML='<div style=font-size:74px>🐵</div>'">`,
+      kucing: `<svg viewBox="0 0 135 105"><polygon points="34,42 28,14 52,28" fill="#f59e0b" stroke="#2b1a10" stroke-width="3"/><polygon points="84,42 90,14 66,28" fill="#f59e0b" stroke="#2b1a10" stroke-width="3"/><ellipse cx="59" cy="54" rx="28" ry="23" fill="#f59e0b" stroke="#2b1a10" stroke-width="3"/><circle cx="48" cy="52" r="4.5" fill="#10b981"/><circle cx="70" cy="52" r="4.5" fill="#10b981"/><polygon points="56,58 62,58 59,62" fill="#fb7185"/><path d="M 53 64 Q 56 67 59 63 Q 62 67 65 64" fill="none" stroke="#2b1a10" stroke-width="2.2"/></svg>`,
+      anjing: `<svg viewBox="0 0 115 125"><ellipse cx="56" cy="84" rx="22" ry="24" fill="#d99b52" stroke="#2b1a10" stroke-width="3"/><ellipse cx="35" cy="44" rx="8" ry="16" transform="rotate(16 35 44)" fill="#6f4423" stroke="#2b1a10" stroke-width="2.5"/><ellipse cx="81" cy="44" rx="8" ry="16" transform="rotate(-16 81 44)" fill="#6f4423" stroke="#2b1a10" stroke-width="2.5"/><circle cx="58" cy="43" r="22" fill="#d99b52" stroke="#2b1a10" stroke-width="3"/><ellipse cx="62" cy="49" rx="13" ry="10" fill="#fef3c7" stroke="#2b1a10" stroke-width="2"/><circle cx="51" cy="39" r="3.6" fill="#1f130c"/><circle cx="68" cy="39" r="3.6" fill="#1f130c"/><ellipse cx="63" cy="45" rx="4.5" ry="3.2" fill="#2b1a10"/><path d="M 59 53 Q 63 63 67 53" fill="#fb7185" stroke="#2b1a10" stroke-width="1.8"/></svg>`,
+      bebek: `<svg viewBox="0 0 115 125"><ellipse cx="58" cy="82" rx="23" ry="22" fill="#ffffff" stroke="#2b1a10" stroke-width="3"/><circle cx="54" cy="43" r="19" fill="#ffffff" stroke="#2b1a10" stroke-width="3"/><circle cx="47" cy="40" r="3.4" fill="#1f130c"/><ellipse cx="34" cy="46" rx="11" ry="5.5" fill="#f97316" stroke="#2b1a10" stroke-width="2.4"/></svg>`,
+    };
+
+    function renderPetOverlay() {
+      const petKey = svgHewan[currentState.pet] ? currentState.pet : "monyet";
+      document.getElementById("nameTag").textContent = `${currentState.petName} (${petKey.toUpperCase()})`;
+      document.getElementById("bubbleText").textContent = pesanAwal[petKey] || "Semangat fokus!";
+      document.getElementById("petSprite").innerHTML = svgHewan[petKey];
+      document.getElementById("petStage").classList.toggle("is-hidden", !currentState.enabled);
+    }
+
+    // 1. Terima update real-time dari Halaman3.html lewat BroadcastChannel
+    if (typeof BroadcastChannel !== "undefined") {
+      const channel = new BroadcastChannel("pawfocus_desktop_sync");
+      channel.onmessage = (event) => {
+        const msg = event.data;
+        if (!msg || msg.type !== "SYNC_PET" || !msg.payload) return;
+        const p = msg.payload;
+        if (typeof p.pet === "string" && p.pet.trim()) currentState.pet = p.pet.toLowerCase();
+        if (typeof p.petName === "string" && p.petName.trim()) currentState.petName = p.petName.trim();
+        if (typeof p.enabled === "boolean") currentState.enabled = p.enabled;
+        renderPetOverlay();
+      };
+      channel.postMessage({ source: "PAWFOCUS_OVERLAY", type: "OVERLAY_READY" });
+    }
+
+    // 2. Cadangan sinkronisasi lewat event localStorage antar-window Electron
+    window.addEventListener("storage", (e) => {
+      if (e.key === "selected_pet" && e.newValue) {
+        currentState.pet = e.newValue.toLowerCase();
+        renderPetOverlay();
+      } else if (e.key === "pet_name" && e.newValue) {
+        currentState.petName = e.newValue.trim();
+        renderPetOverlay();
+      } else if (e.key === "pet_overlay_enabled") {
+        currentState.enabled = e.newValue !== "false";
+        renderPetOverlay();
+      }
+    });
+
+    renderPetOverlay();
+  </script>
+</body>
+</html>
