@@ -391,26 +391,7 @@
               <span>Panel Admin</span>
             </button>
 
-            <button
-              type="button"
-              class="icon-square-btn"
-              id="ambientToggleBtn"
-              title="Ubah Pencahayaan"
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path
-                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-                />
-              </svg>
-            </button>
+            
 
             <button
               type="button"
@@ -1611,7 +1592,7 @@
           } catch (_e) {}
 
           // 4. Kirim ke Server Express agar Electron membuka/menutup/mengganti overlay
-          fetch("http://127.0.0.1:5000/sync-pet", {
+          fetch("/sync-pet", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({

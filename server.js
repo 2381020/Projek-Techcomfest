@@ -1,17 +1,22 @@
 const express = require("express");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 const BASE_DIR = __dirname;
-const DATA_FILE = path.join(BASE_DIR, "data_pengguna.json");
-const PORT = 5000;
+const SEED_DATA_FILE = path.join(BASE_DIR, "data_pengguna.json");
+const DATA_FILE = process.env.VERCEL
+  ? path.join(os.tmpdir(), "data_pengguna.json")
+  : SEED_DATA_FILE;
+const PORT = process.env.PORT || 5000;
 
 const VALID_PETS = new Set(["monyet", "kucing", "anjing", "bebek"]);
 
 function bacaDataPengguna() {
-  if (!fs.existsSync(DATA_FILE)) return [];
+  const file = fs.existsSync(DATA_FILE) ? DATA_FILE : SEED_DATA_FILE;
+  if (!fs.existsSync(file)) return [];
   try {
-    const isi = JSON.parse(fs.readFileSync(DATA_FILE, "utf-8"));
+    const isi = JSON.parse(fs.readFileSync(file, "utf-8"));
     return Array.isArray(isi) ? isi : [isi];
   } catch {
     return [];
@@ -50,7 +55,7 @@ function normalisasiPet(rawPet, fallback = "monyet") {
   return VALID_PETS.has(kode) ? kode : fallback;
 }
 
-function startServer(callbacks = {}) {
+function createApp(callbacks = {}) {
   const app = express();
 
   const petState = {
@@ -94,10 +99,18 @@ function startServer(callbacks = {}) {
 
   // Halaman pembuka
   app.get("/", (req, res) => {
-    if (fs.existsSync(path.join(BASE_DIR, "Halaman0.html"))) {
-      return res.redirect("/Halaman0.html");
+    const target = fs.existsSync(path.join(BASE_DIR, "Halaman0.html"))
+      ? "/Halaman0.html"
+      : "/Halaman1.html";
+    if (process.env.VERCEL) {
+      return res
+        .status(200)
+        .type("html")
+        .send(
+          `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${target}"><script>window.location.replace("${target}");</script></head><body><a href="${target}">Buka</a></body></html>`
+        );
     }
-    return res.redirect("/Halaman1.html");
+    return res.redirect(target);
   });
 
   // Cek status & hewan desktop pet aktif saat ini
@@ -214,6 +227,11 @@ function startServer(callbacks = {}) {
     res.json({ balasan, ekspresi });
   });
 
+  return app;
+}
+
+function startServer(callbacks = {}) {
+  const app = createApp(callbacks);
   return new Promise((resolve) => {
     const server = app.listen(PORT, "127.0.0.1", () => {
       console.log(`Server JS aktif di http://127.0.0.1:${PORT}`);
@@ -237,4 +255,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { startServer };
+module.exports = { startServer, createApp };
