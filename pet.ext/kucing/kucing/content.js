@@ -3384,9 +3384,6 @@
   const STORAGE_KEY = "pawCatState";
   const OVERRIDE_KEY = "pawCatOverride";
 
-  // Tambahkan domain webmu ke daftar ini jika sudah online.
-  const CONTROL_HOSTNAMES = ["localhost", "127.0.0.1"];
-
   const FALLBACK_CONFIG = {
     isAdmin: false,
     petName: "Mochi",
@@ -3437,40 +3434,34 @@
   // =========================================================
   // KONTROL DARI WEB (Halaman3.html)
   // =========================================================
-  function isControlPage() {
-    return location.protocol === "file:" || CONTROL_HOSTNAMES.includes(location.hostname);
-  }
+  window.addEventListener("message", (event) => {
+    const msg = event.data;
+    if (event.source !== window || !msg || msg.source !== "PAWFOCUS_WEB" || msg.type !== "SYNC_PET") return;
 
-  if (isControlPage()) {
-    window.addEventListener("message", (event) => {
-      const msg = event.data;
-      if (event.source !== window || !msg || msg.source !== "PAWFOCUS_WEB" || msg.type !== "SYNC_PET") return;
+    const p = msg.payload || {};
+    const catOn = Boolean(p.sessionActive) && String(p.pet || "").toLowerCase() === "kucing";
+    const next = {
+      enabled: catOn,
+      sessionStartTs: catOn ? (Number(p.sessionStartTs) || Date.now()) : 0,
+      controlUrl: location.href.split("#")[0],
+      config: {
+        isAdmin: Boolean(p.isAdmin),
+        petName: String(p.petName || FALLBACK_CONFIG.petName),
+        age: Number(p.age) || FALLBACK_CONFIG.age,
+        surveyGoal: String(p.surveyGoal || FALLBACK_CONFIG.surveyGoal)
+      }
+    };
 
-      const p = msg.payload || {};
-      const catOn = Boolean(p.sessionActive) && String(p.pet || "").toLowerCase() === "kucing";
-      const next = {
-        enabled: catOn,
-        sessionStartTs: catOn ? (Number(p.sessionStartTs) || Date.now()) : 0,
-        controlUrl: location.href.split("#")[0],
-        config: {
-          isAdmin: Boolean(p.isAdmin),
-          petName: String(p.petName || FALLBACK_CONFIG.petName),
-          age: Number(p.age) || FALLBACK_CONFIG.age,
-          surveyGoal: String(p.surveyGoal || FALLBACK_CONFIG.surveyGoal)
-        }
-      };
-
-      chrome.storage.local.get([STORAGE_KEY, OVERRIDE_KEY], (res) => {
-        const prev = res[STORAGE_KEY] || {};
-        const shouldClearOverride = catOn && prev.enabled !== true && res[OVERRIDE_KEY] != null;
-        if (JSON.stringify(prev) === JSON.stringify(next) && !shouldClearOverride) return;
-        const patch = { [STORAGE_KEY]: next };
-        if (catOn && prev.enabled !== true) patch[OVERRIDE_KEY] = null;
-        chrome.storage.local.set(patch);
-      });
+    chrome.storage.local.get([STORAGE_KEY, OVERRIDE_KEY], (res) => {
+      const prev = res[STORAGE_KEY] || {};
+      const shouldClearOverride = catOn && prev.enabled !== true && res[OVERRIDE_KEY] != null;
+      if (JSON.stringify(prev) === JSON.stringify(next) && !shouldClearOverride) return;
+      const patch = { [STORAGE_KEY]: next };
+      if (catOn && prev.enabled !== true) patch[OVERRIDE_KEY] = null;
+      chrome.storage.local.set(patch);
     });
+  });
 
-    // Minta web mengirim ulang status (kalau web terbuka lebih dulu dari ekstensi)
-    window.postMessage({ source: "PAWFOCUS_EXT", type: "EXT_READY" }, "*");
-  }
+  // Minta web mengirim ulang status (kalau web terbuka lebih dulu dari ekstensi)
+  window.postMessage({ source: "PAWFOCUS_EXT", type: "EXT_READY" }, "*");
 })();

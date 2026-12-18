@@ -2,7 +2,7 @@
   "version": 2,
   "functions": {
     "api/index.js": {
-      "includeFiles": "{index.html,Halaman0.html,Halaman1.html,Halaman1_2.html,Halaman2.html,Halaman3.html,pet-overlay.html,Base.css,Hal0.css,Hal1.css,Hal2.css,Hal3.css,PawLoader.css,img/**,data_pengguna.json}"
+      "includeFiles": "{index.html,Halaman0.html,Halaman1.html,Halaman1_2.html,Halaman2.html,Halaman3.html,pet-overlay.html,Base.css,Hal0.css,Hal1.css,Hal2.css,Hal3.css,PawLoader.css,img/**,ext-packages/**,data_pengguna.json}"
     }
   },
   "redirects": [

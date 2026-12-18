@@ -1131,14 +1131,16 @@
           isAdmin: detectedAdmin,
           userAvatar: localStorage.getItem("paw_user_avatar") || "",
           petCode: (
-            savedSurvey.pet ||
             localStorage.getItem("selected_pet") ||
+            localStorage.getItem("selectedPet") ||
+            savedSurvey.pet ||
             "bebek"
           ).toLowerCase(),
           petName:
             (
-              savedSurvey.petName ||
               localStorage.getItem("pet_name") ||
+              localStorage.getItem("petName") ||
+              savedSurvey.petName ||
               "Satria"
             ).trim() || "Satria",
           reminderInterval: validInterval,
@@ -1507,7 +1509,9 @@
           localStorage.setItem("pet_is_admin", String(state.isAdmin));
           localStorage.setItem("paw_user_avatar", state.userAvatar);
           localStorage.setItem("pet_name", state.petName);
+          localStorage.setItem("petName", state.petName);
           localStorage.setItem("selected_pet", state.petCode);
+          localStorage.setItem("selectedPet", state.petCode);
           localStorage.setItem("paw_reminder_interval", state.reminderInterval);
           localStorage.setItem("paw_reminder_text", state.reminderText);
           localStorage.setItem(
@@ -1542,10 +1546,10 @@
             reminderInterval: state.reminderInterval,
             reminderText: state.reminderText,
           };
-          localStorage.setItem(
-            "anti_doomscroll_profile",
-            JSON.stringify(mergedProfile),
-          );
+          const mergedProfileJson = JSON.stringify(mergedProfile);
+          localStorage.setItem("anti_doomscroll_profile", mergedProfileJson);
+          localStorage.setItem("anti_doomscroll_survey", mergedProfileJson);
+          Object.assign(savedSurvey, mergedProfile);
 
           const resolvedAge =
             parseInt(
@@ -1638,6 +1642,7 @@
           ) {
             state.petCode = payload.pet.toLowerCase();
             localStorage.setItem("selected_pet", state.petCode);
+            localStorage.setItem("selectedPet", state.petCode);
             changed = true;
           }
           if (
@@ -1647,10 +1652,36 @@
           ) {
             state.petName = payload.petName.trim();
             localStorage.setItem("pet_name", state.petName);
+            localStorage.setItem("petName", state.petName);
             changed = true;
           }
 
-          if (changed) renderAllUI();
+          if (changed) {
+            try {
+              for (const key of [
+                "anti_doomscroll_survey",
+                "anti_doomscroll_profile",
+              ]) {
+                const current = safeParseJSON(
+                  localStorage.getItem(key) || "{}",
+                  {},
+                );
+                localStorage.setItem(
+                  key,
+                  JSON.stringify({
+                    ...current,
+                    pet: state.petCode,
+                    petName: state.petName,
+                  }),
+                );
+              }
+              Object.assign(savedSurvey, {
+                pet: state.petCode,
+                petName: state.petName,
+              });
+            } catch (_e) {}
+            renderAllUI();
+          }
         }
 
         window.addEventListener("message", (event) => {

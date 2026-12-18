@@ -1731,41 +1731,32 @@
 
   // =========================================================
   // KONTROL DARI WEB (Halaman3.html)
-  // Tambahkan domain webmu ke daftar ini jika sudah online.
   // =========================================================
-  const CONTROL_HOSTNAMES = ["localhost", "127.0.0.1"];
+  window.addEventListener("message", async (event) => {
+    const msg = event.data;
+    if (event.source !== window || !msg || msg.source !== "PAWFOCUS_WEB" || msg.type !== "SYNC_PET") return;
 
-  function isControlPage() {
-    return location.protocol === "file:" || CONTROL_HOSTNAMES.includes(location.hostname);
-  }
+    const p = msg.payload || {};
+    const duckOn = Boolean(p.sessionActive) && String(p.pet || "").toLowerCase() === "bebek";
+    const next = {
+      enabled: duckOn,
+      sessionStartTs: duckOn ? (Number(p.sessionStartTs) || Date.now()) : 0,
+      controlUrl: location.href.split("#")[0]
+    };
 
-  if (isControlPage()) {
-    window.addEventListener("message", async (event) => {
-      const msg = event.data;
-      if (event.source !== window || !msg || msg.source !== "PAWFOCUS_WEB" || msg.type !== "SYNC_PET") return;
+    try {
+      const res = await chrome.storage.local.get([STORAGE_KEY, OVERRIDE_KEY]);
+      const prev = res[STORAGE_KEY] || {};
+      const shouldClearOverride = duckOn && prev.enabled !== true && res[OVERRIDE_KEY] != null;
+      if (prev.enabled === next.enabled && prev.sessionStartTs === next.sessionStartTs && prev.controlUrl === next.controlUrl && !shouldClearOverride) return;
+      const patch = { [STORAGE_KEY]: next };
+      if (duckOn && prev.enabled !== true) patch[OVERRIDE_KEY] = null;
+      await chrome.storage.local.set(patch);
+    } catch (_e) {}
+  });
 
-      const p = msg.payload || {};
-      const duckOn = Boolean(p.sessionActive) && String(p.pet || "").toLowerCase() === "bebek";
-      const next = {
-        enabled: duckOn,
-        sessionStartTs: duckOn ? (Number(p.sessionStartTs) || Date.now()) : 0,
-        controlUrl: location.href.split("#")[0]
-      };
-
-      try {
-        const res = await chrome.storage.local.get([STORAGE_KEY, OVERRIDE_KEY]);
-        const prev = res[STORAGE_KEY] || {};
-        const shouldClearOverride = duckOn && prev.enabled !== true && res[OVERRIDE_KEY] != null;
-        if (prev.enabled === next.enabled && prev.sessionStartTs === next.sessionStartTs && prev.controlUrl === next.controlUrl && !shouldClearOverride) return;
-        const patch = { [STORAGE_KEY]: next };
-        if (duckOn && prev.enabled !== true) patch[OVERRIDE_KEY] = null;
-        await chrome.storage.local.set(patch);
-      } catch (_e) {}
-    });
-
-    // Minta web mengirim ulang status (kalau web terbuka lebih dulu dari ekstensi)
-    window.postMessage({ source: "PAWFOCUS_EXT", type: "EXT_READY" }, "*");
-  }
+  // Minta web mengirim ulang status (kalau web terbuka lebih dulu dari ekstensi)
+  window.postMessage({ source: "PAWFOCUS_EXT", type: "EXT_READY" }, "*");
 
   new BebekContentEngine();
 })();

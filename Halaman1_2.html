@@ -425,9 +425,10 @@
 
             let selectedPet = String(
                 params.get("pet") ||
+                localStorage.getItem("selected_pet") ||
+                localStorage.getItem("selectedPet") ||
                 surveyLama.pet ||
                 profilLama.pet ||
-                localStorage.getItem("selected_pet") ||
                 "monyet"
             ).toLowerCase();
             if (!PETS[selectedPet]) selectedPet = "monyet";
