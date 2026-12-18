@@ -1815,11 +1815,30 @@
             );
           });
 
-        document
-          .getElementById("ambientToggleBtn")
-          .addEventListener("click", () => {
-            document.body.classList.toggle("light-ambient");
-          });
+        const AMBIENT_STORAGE_KEY = "paw_light_mode";
+        const ambientToggleBtn = document.getElementById("ambientToggleBtn");
+
+        function terapkanModeCahaya(aktif) {
+          document.body.classList.toggle("light-ambient", aktif);
+          ambientToggleBtn.setAttribute("aria-pressed", String(aktif));
+          const label = aktif
+            ? "Aktifkan Mode Gelap"
+            : "Aktifkan Mode Terang";
+          ambientToggleBtn.title = label;
+          ambientToggleBtn.setAttribute("aria-label", label);
+        }
+
+        terapkanModeCahaya(
+          localStorage.getItem(AMBIENT_STORAGE_KEY) === "true",
+        );
+
+        ambientToggleBtn.addEventListener("click", () => {
+          const aktif = !document.body.classList.contains("light-ambient");
+          terapkanModeCahaya(aktif);
+          try {
+            localStorage.setItem(AMBIENT_STORAGE_KEY, String(aktif));
+          } catch {}
+        });
 
         // =========================================================
         // FOCUS SESSION STOPWATCH (COUNT-UP: START, STOP, SEMBUNYI)

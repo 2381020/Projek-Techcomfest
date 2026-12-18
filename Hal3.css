@@ -1710,3 +1710,343 @@ body.light-ambient .ambient-glow {
     font-size: 46px;
   }
 }
+
+/* =========================================================
+   LIGHT MODE (TEMA TERANG)
+   ========================================================= */
+body.light-ambient {
+  color-scheme: light;
+  --bg-canvas: #f1f7f4;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-inner: #f4f9f6;
+  --border-subtle: rgba(15, 118, 110, 0.18);
+  --border-active: rgba(5, 150, 105, 0.5);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body.light-ambient .ambient-glow {
+  background:
+    radial-gradient(
+      ellipse 75% 50% at 42% 0%,
+      rgba(52, 211, 153, 0.22) 0%,
+      rgba(241, 247, 244, 0) 70%
+    ),
+    radial-gradient(
+      circle at 88% 12%,
+      rgba(16, 185, 129, 0.1) 0%,
+      transparent 45%
+    );
+}
+
+body.light-ambient .sidebar {
+  background: var(--bg-sidebar);
+  border-right-color: rgba(15, 23, 42, 0.08);
+}
+
+body.light-ambient .profile-sidebar-card {
+  background: linear-gradient(135deg, #e7f8f0 0%, #ffffff 100%);
+  border-color: rgba(5, 150, 105, 0.28);
+  color: #0f172a;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+body.light-ambient .profile-sidebar-name,
+body.light-ambient .greeting-area h1 {
+  color: #0f172a;
+}
+
+body.light-ambient .profile-sidebar-sub,
+body.light-ambient .emerald-link,
+body.light-ambient .session-log-badge,
+body.light-ambient .history-pill strong,
+body.light-ambient .big-clock {
+  color: #047857;
+}
+
+body.light-ambient .profile-gear-icon {
+  color: #64748b;
+}
+
+body.light-ambient .nav-btn:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.05);
+}
+
+body.light-ambient .nav-btn.active {
+  background: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.12);
+}
+
+body.light-ambient .nav-btn.active svg {
+  color: #059669;
+}
+
+body.light-ambient .sidebar-bottom {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+body.light-ambient .pet-live-pill {
+  background: rgba(15, 23, 42, 0.04);
+  color: #475569;
+}
+
+body.light-ambient .ext-install-side-btn,
+body.light-ambient .ext-download-btn,
+body.light-ambient .ext-mini-btn {
+  color: #047857;
+}
+
+body.light-ambient .ext-install-side-btn:hover,
+body.light-ambient .ext-download-btn:hover,
+body.light-ambient .ext-mini-btn:hover {
+  color: #065f46;
+}
+
+body.light-ambient .ext-install-note,
+body.light-ambient .ext-install-foot,
+body.light-ambient .ext-status-badge {
+  color: #475569;
+}
+
+body.light-ambient .ext-install-steps {
+  color: #334155;
+}
+
+body.light-ambient .ext-install-steps code {
+  background: rgba(15, 23, 42, 0.06);
+  color: #047857;
+}
+
+body.light-ambient .ext-install-foot strong,
+body.light-ambient .ext-install-steps li::marker {
+  color: #059669;
+}
+
+body.light-ambient .top-header {
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+body.light-ambient .icon-square-btn {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  color: #334155;
+}
+
+body.light-ambient .icon-square-btn:hover {
+  color: #065f46;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+body.light-ambient .btn-dark-secondary {
+  border-color: rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #1e293b;
+}
+
+body.light-ambient .btn-dark-secondary:hover {
+  background: #f1f5f9;
+  border-color: rgba(5, 150, 105, 0.4);
+}
+
+body.light-ambient .btn-admin-nav {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(217, 119, 6, 0.4);
+  color: #92400e;
+}
+
+body.light-ambient .btn-admin-nav:hover {
+  background: rgba(245, 158, 11, 0.24);
+  color: #78350f;
+}
+
+body.light-ambient .btn-danger-stop {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(220, 38, 38, 0.35);
+  color: #b91c1c;
+}
+
+body.light-ambient .btn-danger-stop:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.18);
+  color: #991b1b;
+}
+
+body.light-ambient .hero-panel {
+  background: #ffffff;
+  border-color: var(--border-subtle);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1);
+}
+
+body.light-ambient .hero-copy h2,
+body.light-ambient .companion-details h3,
+body.light-ambient .stat-value,
+body.light-ambient .card-head h3,
+body.light-ambient .session-log-title,
+body.light-ambient .plan-item-row strong,
+body.light-ambient .modal-header-row h3 {
+  color: #0f172a;
+}
+
+body.light-ambient .companion-card {
+  background: #f8fbfa;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+body.light-ambient .companion-bio {
+  color: #475569;
+}
+
+body.light-ambient .status-tag {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(5, 150, 105, 0.3);
+  color: #047857;
+}
+
+body.light-ambient .stat-divider {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+body.light-ambient .surface-card {
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+body.light-ambient .empty-session-preview,
+body.light-ambient .session-log-row,
+body.light-ambient .plan-item-row {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+body.light-ambient .session-log-meta strong {
+  color: #1e293b;
+}
+
+body.light-ambient .big-clock {
+  text-shadow: 0 0 24px rgba(5, 150, 105, 0.18);
+}
+
+body.light-ambient .hidden-clock-note {
+  color: #047857;
+}
+
+body.light-ambient .pet-select-card {
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #1e293b;
+}
+
+body.light-ambient .pet-select-card.active {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: #059669;
+  color: #065f46;
+}
+
+body.light-ambient .history-pill {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+body.light-ambient .profile-modal-overlay {
+  background: rgba(15, 23, 42, 0.35);
+}
+
+body.light-ambient .profile-modal-card {
+  background: #ffffff;
+  border-color: rgba(5, 150, 105, 0.28);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+}
+
+body.light-ambient .modal-account-email {
+  color: #047857;
+}
+
+body.light-ambient .avatar-upload-section {
+  background: #f8fbfa;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+body.light-ambient .admin-access-banner strong {
+  color: #b45309;
+}
+
+body.light-ambient .admin-access-banner span {
+  color: #92400e;
+}
+
+body.light-ambient .dark-field {
+  border-color: rgba(15, 23, 42, 0.16);
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  color-scheme: light;
+}
+
+body.light-ambient .dark-field option {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+body.light-ambient .dark-field:-webkit-autofill,
+body.light-ambient .dark-field:-webkit-autofill:hover,
+body.light-ambient .dark-field:-webkit-autofill:focus,
+body.light-ambient .dark-field:-webkit-autofill:active {
+  -webkit-text-fill-color: #0f172a !important;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+}
+
+body.light-ambient .reminder-toast {
+  background: #ffffff;
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.18),
+    0 0 24px rgba(36, 209, 126, 0.18);
+}
+
+body.light-ambient .reminder-toast-title {
+  color: #047857;
+}
+
+body.light-ambient .reminder-toast-msg {
+  color: #1e293b;
+}
+
+body.light-ambient .reminder-toast-close {
+  background: rgba(15, 23, 42, 0.06);
+  color: #475569;
+}
+
+body.light-ambient .parade-pet-number {
+  background: #ffffff;
+  border-color: rgba(5, 150, 105, 0.45);
+  color: #047857;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+}
+
+body.light-ambient .walker-bob img {
+  filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.18));
+}
+
+body.light-ambient .paw-loader-overlay {
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eaf5f0 86%);
+}
+
+body.light-ambient .loader-logo-box {
+  background: rgba(16, 185, 129, 0.08);
+  box-shadow:
+    0 14px 36px rgba(15, 23, 42, 0.14),
+    0 0 28px rgba(16, 185, 129, 0.16);
+}
+
+body.light-ambient .loader-pill {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+body.light-ambient .loader-progress-track {
+  background: rgba(15, 23, 42, 0.1);
+}
+
+body.light-ambient .loader-status-text {
+  color: #1e293b;
+}
+
