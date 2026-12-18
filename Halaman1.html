@@ -809,6 +809,24 @@
     <script>
         const surveyLama = JSON.parse(localStorage.getItem('anti_doomscroll_survey') || localStorage.getItem('anti_doomscroll_profile') || '{}');
 
+        // User yang sudah login & sudah pernah menyelesaikan survei + pilih hewan langsung ke dashboard
+        (function lewatiOnboardingJikaSudahLengkap() {
+            const mode = new URLSearchParams(window.location.search).get('mode');
+            if (mode !== 'login' && mode !== 'session') return;
+            try {
+                const pet = String(surveyLama.pet || localStorage.getItem('selected_pet') || '').toLowerCase();
+                const namaPet = String(surveyLama.petName || localStorage.getItem('pet_name') || '').trim();
+                const valid = ['monyet', 'kucing', 'anjing', 'bebek'];
+                if (!valid.includes(pet) || !namaPet) return;
+                const selesaiUntuk = localStorage.getItem('onboarding_done_for');
+                if (selesaiUntuk) {
+                    const idUser = (localStorage.getItem('pet_email') || localStorage.getItem('pet_username') || '').toLowerCase();
+                    if (selesaiUntuk.toLowerCase() !== idUser) return;
+                }
+                window.location.replace('Halaman3.html');
+            } catch (_) {}
+        })();
+
         // =========================================
         // BACKGROUND SLIDER HALUS DI BELAKANG MODAL
         // =========================================

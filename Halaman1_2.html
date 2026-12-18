@@ -482,6 +482,8 @@
                 localStorage.setItem("anti_doomscroll_profile", JSON.stringify(gabungan));
                 localStorage.setItem("selected_pet", selectedPet);
                 localStorage.setItem("selectedPet", selectedPet);
+                const idUser = (localStorage.getItem("pet_email") || localStorage.getItem("pet_username") || "").toLowerCase();
+                localStorage.setItem("onboarding_done_for", idUser);
             }
 
             document.getElementById("btnLanjut").addEventListener("click", () => {

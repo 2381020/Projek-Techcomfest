@@ -1121,6 +1121,41 @@
         if (!sedangTransisi) aturProgress(1);
       }
 
+      function profilSudahLengkap(user) {
+        try {
+          const profil = JSON.parse(
+            localStorage.getItem("anti_doomscroll_profile") ||
+              localStorage.getItem("anti_doomscroll_survey") ||
+              "{}",
+          );
+          const pet = String(
+            profil.pet ||
+              localStorage.getItem("selected_pet") ||
+              localStorage.getItem("selectedPet") ||
+              "",
+          ).toLowerCase();
+          const namaPet = String(
+            profil.petName ||
+              localStorage.getItem("pet_name") ||
+              localStorage.getItem("petName") ||
+              "",
+          ).trim();
+          const valid = ["monyet", "kucing", "anjing", "bebek"];
+          if (!valid.includes(pet) || !namaPet) return false;
+
+          const selesaiUntuk = localStorage.getItem("onboarding_done_for");
+          if (selesaiUntuk) {
+            const idUser = String(
+              (user && (user.email || user.username)) || "",
+            ).toLowerCase();
+            return selesaiUntuk.toLowerCase() === idUser;
+          }
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
       function lanjutKeHalaman1(user, mode = "login") {
         const isAdmin =
           cekEmailAdmin(user.email) ||
@@ -1130,17 +1165,22 @@
         authModalBackdrop.setAttribute("aria-hidden", "true");
         aturProgress(2);
 
+        const sudahLengkap = profilSudahLengkap(user);
+        const keDashboard = mode !== "register" && sudahLengkap;
+
         transisiKeHalaman(
-          TUJUAN_HALAMAN_1,
+          keDashboard ? "Halaman3.html" : TUJUAN_HALAMAN_1,
           {
             username: user.username,
             email: user.email || "",
             role: isAdmin ? "admin" : "user",
             mode,
           },
-          isAdmin
-            ? `Selamat datang Admin ${user.username}, menyiapkan ruang kendali...`
-            : `Halo ${user.username}, menyiapkan tahap berikutnya...`,
+          keDashboard
+            ? `Selamat datang kembali ${user.username}, membuka dashboard...`
+            : isAdmin
+              ? `Selamat datang Admin ${user.username}, menyiapkan ruang kendali...`
+              : `Halo ${user.username}, menyiapkan tahap berikutnya...`,
         );
       }
 
@@ -1155,21 +1195,26 @@
         if (sesi && sesi.username) {
           const isAdmin =
             cekEmailAdmin(sesi.email) || sesi.role === "admin" || sesi.isAdmin;
+          const sudahLengkap = profilSudahLengkap(sesi);
           ubahEkspresi(
             "senang",
-            `Oke ${sesi.username}, langsung lanjut ke Halaman 1!`,
+            sudahLengkap
+              ? `Oke ${sesi.username}, langsung buka dashboard!`
+              : `Oke ${sesi.username}, langsung lanjut ke Halaman 1!`,
             true,
           );
           aturProgress(2);
           transisiKeHalaman(
-            TUJUAN_HALAMAN_1,
+            sudahLengkap ? "Halaman3.html" : TUJUAN_HALAMAN_1,
             {
               username: sesi.username,
               email: sesi.email || "",
               role: isAdmin ? "admin" : "user",
               mode: "session",
             },
-            `Halo ${sesi.username}, menyiapkan tahap berikutnya...`,
+            sudahLengkap
+              ? `Halo ${sesi.username}, membuka dashboard...`
+              : `Halo ${sesi.username}, menyiapkan tahap berikutnya...`,
           );
         } else {
           ubahEkspresi(
@@ -1874,6 +1919,17 @@
       // 5. INISIALISASI & RESET SAAT KEMBALI (BFCACHE)
       // =========================================
       function inisialisasiHalaman() {
+        const masihLogin =
+          localStorage.getItem("pet_logged_in") === "true" ||
+          Boolean(sessionStorage.getItem("pet_current_user"));
+        if (masihLogin) {
+          const sesi = ambilSesiAktif();
+          if (sesi && sesi.username && profilSudahLengkap(sesi)) {
+            window.location.replace("Halaman3.html");
+            return;
+          }
+        }
+
         sedangTransisi = false;
         document.body.classList.remove("is-leaving");
         if (pageTransitionOverlay) {
